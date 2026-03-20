@@ -441,7 +441,7 @@
   <div class="wrap">
     <div class="header-tag">// Siesa · Plan Carrera 2025</div>
     <h1>Roadmap <span>Junior → Mid</span><br>Developer</h1>
-    <p>Guía completa para completar el checklist de promoción. Incluye analogías con Blazor, ejemplos de código, recursos y un proyecto final integrador.</p>
+    <p>Guía completa para completar el checklist de promoción. Incluye analogías con Blazor, ejemplos de código en <strong style="color:var(--accent2)">TypeScript</strong>, recursos y un proyecto final integrador.</p>
     <div class="stats">
       <div class="stat"><span class="stat-val">7</span><span class="stat-label">Módulos</span></div>
       <div class="stat"><span class="stat-val">25</span><span class="stat-label">Checks cubiertos</span></div>
@@ -481,13 +481,13 @@
         <div class="tl-week">Semanas 1–2</div>
         <div class="tl-title">React Foundations</div>
         <div class="tl-desc">JSX, componentes funcionales, props, estado con useState. Analogías directas con Blazor para acelerar el aprendizaje.</div>
-        <div class="tags"><span class="tag blue">React</span><span class="tag">JSX</span><span class="tag">Hooks</span></div>
+        <div class="tags"><span class="tag blue">React</span><span class="tag blue">TypeScript</span><span class="tag">TSX</span><span class="tag">Hooks</span></div>
       </div>
       <div class="tl-item">
         <div class="tl-dot" style="border-color:var(--accent2)"></div>
         <div class="tl-week" style="color:var(--accent2)">Semanas 3–4</div>
         <div class="tl-title">React Avanzado + Patrones</div>
-        <div class="tl-desc">useEffect, useContext, custom hooks, manejo de formularios, React Router, consumo de APIs REST.</div>
+        <div class="tl-desc">useEffect, useContext, custom hooks genéricos, tipado de formularios, React Router v6 tipado, consumo de APIs REST con tipos.</div>
         <div class="tags"><span class="tag purple">useEffect</span><span class="tag purple">useContext</span><span class="tag purple">Custom Hooks</span></div>
       </div>
       <div class="tl-item">
@@ -515,7 +515,7 @@
         <div class="tl-dot"></div>
         <div class="tl-week">Semanas 11–12</div>
         <div class="tl-title">Proyecto Integrador</div>
-        <div class="tl-desc">Aplicar todo lo aprendido en un mini-ERP modular: React + .NET 8 + EF Core + PostgreSQL + JWT + Tests + CI básico.</div>
+        <div class="tl-desc">Aplicar todo lo aprendido en un mini-ERP modular: React + TypeScript + .NET 8 + EF Core + PostgreSQL + JWT + Tests + CI básico.</div>
         <div class="tags"><span class="tag blue">Full-stack</span><span class="tag purple">Integrador</span><span class="tag green">Portfolio</span></div>
       </div>
     </div>
@@ -527,12 +527,12 @@
   <div class="wrap">
     <div class="section-header">
       <span class="section-num">01</span>
-      <h2 class="section-title">React desde Blazor</h2>
+      <h2 class="section-title">React + TypeScript desde Blazor</h2>
       <span class="pill pill-purple">Semanas 1–4</span>
     </div>
 
     <div class="info-box">
-      <strong>Contexto:</strong> Tu experiencia con Blazor es un superpoder aquí. El modelo mental de componentes, ciclo de vida y binding es casi idéntico — solo cambia la sintaxis y el runtime. Blazor corre en el servidor o en WebAssembly; React corre en el navegador con JavaScript.
+      <strong>Contexto:</strong> Tu experiencia con Blazor es un superpoder aquí. El modelo mental de componentes, ciclo de vida y binding es casi idéntico — solo cambia la sintaxis. Usaremos <strong>TypeScript + React (TSX)</strong> desde la semana 1: como vienes de C# fuertemente tipado, TS te resultará más natural que JS puro. Los archivos son <code>.tsx</code> para componentes y <code>.ts</code> para lógica pura.
     </div>
 
     <!-- Analogías tabla -->
@@ -542,22 +542,24 @@
       </div>
       <table>
         <thead>
-          <tr><th>Concepto</th><th>En Blazor</th><th>En React</th></tr>
+          <tr><th>Concepto</th><th>En Blazor (C#)</th><th>En React (TSX)</th></tr>
         </thead>
         <tbody>
-          <tr><td>Componente</td><td class="dim"><code>.razor</code> file</td><td><code>function MiComp() { return &lt;jsx&gt; }</code></td></tr>
-          <tr><td>Parámetro/Prop</td><td class="dim"><code>[Parameter] public string Nombre</code></td><td><code>function Comp({ nombre })</code></td></tr>
-          <tr><td>Estado local</td><td class="dim"><code>private int count = 0; StateHasChanged()</code></td><td><code>const [count, setCount] = useState(0)</code></td></tr>
+          <tr><td>Archivo componente</td><td class="dim"><code>Saludo.razor</code></td><td><code>Saludo.tsx</code></td></tr>
+          <tr><td>Componente</td><td class="dim"><code>.razor</code> file</td><td><code>export default function Comp(): JSX.Element</code></td></tr>
+          <tr><td>Parámetro/Prop</td><td class="dim"><code>[Parameter] public string Nombre { get; set; }</code></td><td><code>interface Props { nombre: string } — function Comp({ nombre }: Props)</code></td></tr>
+          <tr><td>Estado local</td><td class="dim"><code>private int count = 0; StateHasChanged()</code></td><td><code>const [count, setCount] = useState&lt;number&gt;(0)</code></td></tr>
           <tr><td>OnInitializedAsync</td><td class="dim"><code>protected override async Task OnInit...</code></td><td><code>useEffect(() => { fetch... }, [])</code></td></tr>
           <tr><td>OnParametersSet</td><td class="dim"><code>protected override void OnParametersSet()</code></td><td><code>useEffect(() => { ... }, [prop])</code></td></tr>
-          <tr><td>Two-way binding</td><td class="dim"><code>@bind="value"</code></td><td><code>value={val} onChange={e => setVal(e.target.value)}</code></td></tr>
-          <tr><td>Event callback</td><td class="dim"><code>[Parameter] EventCallback OnClick</code></td><td><code>function Comp({ onClick })</code> como prop</td></tr>
-          <tr><td>Contexto global</td><td class="dim"><code>CascadingParameter / CascadingValue</code></td><td><code>createContext + useContext</code></td></tr>
-          <tr><td>Child content</td><td class="dim"><code>[Parameter] RenderFragment ChildContent</code></td><td><code>props.children</code></td></tr>
+          <tr><td>Two-way binding</td><td class="dim"><code>@bind="value"</code></td><td><code>value={val} onChange={(e: React.ChangeEvent&lt;HTMLInputElement&gt;) => setVal(e.target.value)}</code></td></tr>
+          <tr><td>Event callback</td><td class="dim"><code>[Parameter] EventCallback OnClick</code></td><td><code>interface Props { onClick: () => void }</code></td></tr>
+          <tr><td>Contexto global</td><td class="dim"><code>CascadingParameter / CascadingValue</code></td><td><code>createContext&lt;AuthContextType | null&gt;(null) + useContext</code></td></tr>
+          <tr><td>Child content</td><td class="dim"><code>[Parameter] RenderFragment ChildContent</code></td><td><code>interface Props { children: React.ReactNode }</code></td></tr>
           <tr><td>Ciclo de vida completo</td><td class="dim"><code>IDisposable.Dispose()</code></td><td>Cleanup en return de useEffect</td></tr>
           <tr><td>Renderizado condicional</td><td class="dim"><code>@if (condition)</code></td><td><code>{condition &amp;&amp; &lt;Comp /&gt;}</code></td></tr>
-          <tr><td>Listas</td><td class="dim"><code>@foreach (var x in list)</code></td><td><code>{list.map(x => &lt;Item key={x.id} /&gt;)}</code></td></tr>
-          <tr><td>CSS scoped</td><td class="dim"><code>.razor.css</code></td><td>CSS Modules / styled-components</td></tr>
+          <tr><td>Listas</td><td class="dim"><code>@foreach (var x in list)</code></td><td><code>{list.map((x: Producto) => &lt;Item key={x.id} /&gt;)}</code></td></tr>
+          <tr><td>Tipo nulable</td><td class="dim"><code>string? / int?</code></td><td><code>string | null / number | undefined</code></td></tr>
+          <tr><td>Genéricos</td><td class="dim"><code>Task&lt;T&gt;</code></td><td><code>Promise&lt;T&gt; / useState&lt;T&gt;()</code></td></tr>
         </tbody>
       </table>
     </div>
@@ -571,7 +573,7 @@
       <div class="topic-content">
         <div class="analogy">
           <div class="analogy-label">🔁 Analogía Blazor</div>
-          Un componente React es exactamente igual a un <strong>archivo .razor</strong>: tiene marcado (JSX ≈ Razor HTML) y lógica (JS/TS ≈ @code block). <strong>JSX no es HTML</strong> — es azúcar sintáctico de JavaScript que compila a llamadas <code>React.createElement()</code>, igual que Razor compila a C#.
+          Un componente React es exactamente igual a un <strong>archivo .razor</strong>: tiene marcado (TSX ≈ Razor HTML) y lógica (TS ≈ @code block). <strong>TSX no es HTML</strong> — es azúcar sintáctico de TypeScript. La diferencia clave con Blazor: en lugar de decoradores como <code>[Parameter]</code>, defines una <code>interface Props</code> — algo muy familiar viniendo de C#.
         </div>
         <pre><span class="cm">// Blazor (.razor)</span>
 <span class="kw">&lt;h1&gt;</span>Hola @Nombre<span class="kw">&lt;/h1&gt;</span>
@@ -579,9 +581,14 @@
   [Parameter] <span class="kw">public</span> <span class="type">string</span> Nombre { <span class="kw">get</span>; <span class="kw">set</span>; }
 }
 
-<span class="cm">// React (JSX equivalente)</span>
-<span class="kw">function</span> <span class="fn">Saludo</span>({ nombre }) {
-  <span class="kw">return</span> &lt;h1&gt;Hola {nombre}&lt;/h1&gt;;
+<span class="cm">// React con TypeScript (.tsx) — interface = tu [Parameter]</span>
+<span class="kw">interface</span> <span class="type">SaludoProps</span> {
+  nombre: <span class="type">string</span>;
+  apellido?: <span class="type">string</span>; <span class="cm">// opcional — como string? en C#</span>
+}
+
+<span class="kw">export default function</span> <span class="fn">Saludo</span>({ nombre, apellido }: <span class="type">SaludoProps</span>): <span class="type">JSX.Element</span> {
+  <span class="kw">return</span> &lt;h1&gt;Hola {nombre} {apellido}&lt;/h1&gt;;
 }
 </pre>
 
@@ -589,21 +596,23 @@
 <span class="kw">private int</span> contador = <span class="num">0</span>;
 <span class="kw">private void</span> <span class="fn">Incrementar</span>() { contador++; } <span class="cm">// re-render automático</span>
 
-<span class="cm">// Estado: React usa useState (inmutabilidad)</span>
-<span class="kw">const</span> [contador, setContador] = <span class="fn">useState</span>(<span class="num">0</span>);
+<span class="cm">// Estado: React + TS con useState&lt;T&gt; — tipado explícito como C#</span>
+<span class="kw">const</span> [contador, setContador] = <span class="fn">useState</span>&lt;<span class="type">number</span>&gt;(<span class="num">0</span>);
+<span class="kw">const</span> [usuario, setUsuario] = <span class="fn">useState</span>&lt;<span class="type">Usuario</span> | <span class="kw">null</span>&gt;(<span class="kw">null</span>); <span class="cm">// como Usuario? en C#</span>
+<span class="kw">const</span> [items, setItems] = <span class="fn">useState</span>&lt;<span class="type">Producto</span>[]&gt;([]); <span class="cm">// como List&lt;Producto&gt;</span>
 <span class="cm">// NUNCA: contador++ → no dispara re-render</span>
 <span class="cm">// SIEMPRE: setContador(prev => prev + 1)</span>
 </pre>
 
         <ul class="check-list">
-          <li>Crear proyecto con <code>create-react-app</code> o Vite (<code>npm create vite@latest</code>)</li>
-          <li>Entender JSX: diferencias class→className, for→htmlFor, camelCase events</li>
-          <li>Props: pasar datos padre → hijo (readonly, como [Parameter] sin setter)</li>
-          <li>useState: estado local, inmutabilidad, batching de updates</li>
-          <li>Renderizado condicional y listas con .map() + key obligatorio</li>
-          <li>Componentes de presentación vs contenedores (dumb vs smart)</li>
+          <li>Crear proyecto: <code>npm create vite@latest mi-app -- --template react-ts</code></li>
+          <li>Entender TSX: diferencias class→className, for→htmlFor, camelCase events</li>
+          <li>Definir interfaces para Props — exactamente como defines un DTO en C#</li>
+          <li><code>useState&lt;T&gt;</code>: el tipo genérico funciona igual que en C# — TS lo infiere si inicializas con valor</li>
+          <li>Renderizado condicional y listas con <code>.map()</code> tipado + key obligatorio</li>
+          <li>Tipar eventos: <code>React.ChangeEvent&lt;HTMLInputElement&gt;</code>, <code>React.MouseEvent</code></li>
         </ul>
-        <div class="tags"><span class="tag purple">JSX</span><span class="tag purple">Props</span><span class="tag purple">useState</span><span class="tag purple">key</span></div>
+        <div class="tags"><span class="tag purple">TSX</span><span class="tag purple">interface Props</span><span class="tag purple">useState&lt;T&gt;</span><span class="tag purple">key</span></div>
       </div>
     </div>
 
@@ -617,19 +626,25 @@
           <div class="analogy-label">🔁 Analogía Blazor</div>
           <strong>useEffect con []</strong> = <code>OnInitializedAsync()</code>. <strong>useEffect con [dep]</strong> = <code>OnParametersSetAsync()</code>. El <strong>return de cleanup</strong> = <code>IDisposable.Dispose()</code>. React unificó todo el ciclo de vida en un solo hook.
         </div>
-        <pre><span class="cm">// Equivalente a OnInitializedAsync</span>
+        <pre><span class="cm">// Equivalente a OnInitializedAsync — tipando el fetch</span>
+<span class="kw">interface</span> <span class="type">Producto</span> { id: <span class="type">number</span>; nombre: <span class="type">string</span>; precio: <span class="type">number</span> }
+
 <span class="fn">useEffect</span>(() => {
-  <span class="kw">const</span> <span class="fn">cargarDatos</span> = <span class="kw">async</span> () => {
-    <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'/api/productos'</span>);
-    <span class="kw">const</span> data = <span class="kw">await</span> res.<span class="fn">json</span>();
+  <span class="kw">const</span> controller = <span class="kw">new</span> <span class="fn">AbortController</span>();
+
+  <span class="kw">const</span> <span class="fn">cargarDatos</span> = <span class="kw">async</span> (): <span class="type">Promise</span>&lt;<span class="kw">void</span>&gt; => {
+    <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'/api/productos'</span>, { signal: controller.signal });
+    <span class="kw">const</span> data: <span class="type">Producto</span>[] = <span class="kw">await</span> res.<span class="fn">json</span>(); <span class="cm">// tipado explícito</span>
     <span class="fn">setProductos</span>(data);
   };
+
   <span class="fn">cargarDatos</span>();
-  <span class="kw">return</span> () => { <span class="cm">/* cleanup: cancelar suscripciones */</span> };
+  <span class="kw">return</span> () => controller.<span class="fn">abort</span>(); <span class="cm">// cleanup = IDisposable.Dispose()</span>
 }, []); <span class="cm">// [] = solo al montar (OnInitializedAsync)</span>
 
 <span class="cm">// Equivalente a OnParametersSet (reacciona a cambio de prop)</span>
 <span class="fn">useEffect</span>(() => {
+  <span class="kw">if</span> (productoId === <span class="kw">null</span>) <span class="kw">return</span>;
   <span class="fn">buscarPorId</span>(productoId);
 }, [productoId]); <span class="cm">// se re-ejecuta cuando productoId cambia</span>
 </pre>
@@ -652,56 +667,78 @@
           <div class="analogy-label">🔁 Analogía Blazor</div>
           <strong>useContext</strong> es idéntico a <code>CascadingValue / CascadingParameter</code> de Blazor — permite pasar datos hacia abajo en el árbol sin prop drilling. Un <strong>Custom Hook</strong> es equivalente a un servicio inyectable en Blazor (<code>@inject MiServicio</code>), pero más liviano: es solo una función que encapsula lógica de estado.
         </div>
-        <pre><span class="cm">// 1. Crear el contexto (como un servicio global)</span>
-<span class="kw">const</span> AuthContext = <span class="fn">createContext</span>(<span class="kw">null</span>);
+        <pre><span class="cm">// types/auth.ts — define tus tipos (como clases en C#)</span>
+<span class="kw">interface</span> <span class="type">Usuario</span> { id: <span class="type">number</span>; nombre: <span class="type">string</span>; rol: <span class="type">string</span> }
 
-<span class="kw">export function</span> <span class="fn">AuthProvider</span>({ children }) {
-  <span class="kw">const</span> [user, setUser] = <span class="fn">useState</span>(<span class="kw">null</span>);
+<span class="kw">interface</span> <span class="type">AuthContextType</span> {
+  user: <span class="type">Usuario</span> | <span class="kw">null</span>;
+  setUser: React.<span class="type">Dispatch</span>&lt;React.<span class="type">SetStateAction</span>&lt;<span class="type">Usuario</span> | <span class="kw">null</span>&gt;&gt;;
+  logout: () => <span class="kw">void</span>;
+}
+
+<span class="cm">// context/AuthContext.tsx</span>
+<span class="kw">const</span> AuthContext = <span class="fn">createContext</span>&lt;<span class="type">AuthContextType</span> | <span class="kw">null</span>&gt;(<span class="kw">null</span>);
+
+<span class="kw">export function</span> <span class="fn">AuthProvider</span>({ children }: { children: React.<span class="type">ReactNode</span> }) {
+  <span class="kw">const</span> [user, setUser] = <span class="fn">useState</span>&lt;<span class="type">Usuario</span> | <span class="kw">null</span>&gt;(<span class="kw">null</span>);
+  <span class="kw">const</span> <span class="fn">logout</span> = () => <span class="fn">setUser</span>(<span class="kw">null</span>);
   <span class="kw">return</span> (
-    &lt;AuthContext.Provider value={{ user, setUser }}&gt;
+    &lt;AuthContext.Provider value={{ user, setUser, logout }}&gt;
       {children}
     &lt;/AuthContext.Provider&gt;
   );
 }
 
-<span class="cm">// 2. Consumir (como @inject en Blazor)</span>
-<span class="kw">function</span> <span class="fn">Header</span>() {
-  <span class="kw">const</span> { user } = <span class="fn">useContext</span>(AuthContext);
-  <span class="kw">return</span> &lt;span&gt;{user?.nombre}&lt;/span&gt;;
+<span class="cm">// Hook tipado para consumir — nunca retorna null si usas bien el Provider</span>
+<span class="kw">export function</span> <span class="fn">useAuth</span>(): <span class="type">AuthContextType</span> {
+  <span class="kw">const</span> ctx = <span class="fn">useContext</span>(AuthContext);
+  <span class="kw">if</span> (!ctx) <span class="kw">throw new</span> <span class="type">Error</span>(<span class="str">'useAuth debe usarse dentro de AuthProvider'</span>);
+  <span class="kw">return</span> ctx;
 }
 
-<span class="cm">// Custom Hook: encapsula fetch + estado</span>
-<span class="kw">function</span> <span class="fn">useProductos</span>() {
-  <span class="kw">const</span> [data, setData] = <span class="fn">useState</span>([]);
-  <span class="kw">const</span> [loading, setLoading] = <span class="fn">useState</span>(<span class="kw">true</span>);
+<span class="cm">// Custom Hook genérico — como un método genérico Task&lt;T&gt; en C#</span>
+<span class="kw">interface</span> <span class="type">UseFetchResult</span>&lt;<span class="type">T</span>&gt; { data: <span class="type">T</span> | <span class="kw">null</span>; loading: <span class="type">boolean</span>; error: <span class="type">string</span> | <span class="kw">null</span> }
+
+<span class="kw">function</span> <span class="fn">useFetch</span>&lt;<span class="type">T</span>&gt;(url: <span class="type">string</span>): <span class="type">UseFetchResult</span>&lt;<span class="type">T</span>&gt; {
+  <span class="kw">const</span> [data, setData] = <span class="fn">useState</span>&lt;<span class="type">T</span> | <span class="kw">null</span>&gt;(<span class="kw">null</span>);
+  <span class="kw">const</span> [loading, setLoading] = <span class="fn">useState</span>&lt;<span class="type">boolean</span>&gt;(<span class="kw">true</span>);
+  <span class="kw">const</span> [error, setError] = <span class="fn">useState</span>&lt;<span class="type">string</span> | <span class="kw">null</span>&gt;(<span class="kw">null</span>);
+
   <span class="fn">useEffect</span>(() => {
-    <span class="fn">fetch</span>(<span class="str">'/api/productos'</span>)
-      .<span class="fn">then</span>(r => r.<span class="fn">json</span>())
+    <span class="fn">fetch</span>(url)
+      .<span class="fn">then</span>((r): <span class="type">Promise</span>&lt;<span class="type">T</span>&gt; => r.<span class="fn">json</span>())
       .<span class="fn">then</span>(setData)
+      .<span class="fn">catch</span>((e: <span class="type">Error</span>) => <span class="fn">setError</span>(e.message))
       .<span class="fn">finally</span>(() => <span class="fn">setLoading</span>(<span class="kw">false</span>));
-  }, []);
-  <span class="kw">return</span> { data, loading };
-}</pre>
+  }, [url]);
+
+  <span class="kw">return</span> { data, loading, error };
+}
+
+<span class="cm">// Uso tipado — TS infiere Producto[] automáticamente</span>
+<span class="kw">const</span> { data: productos, loading } = <span class="fn">useFetch</span>&lt;<span class="type">Producto</span>[]&gt;(<span class="str">'/api/productos'</span>);</pre>
         <ul class="check-list">
-          <li>Crear contextos para Auth, Theme, Carrito — evitar prop drilling</li>
+          <li>Tipado de contextos: <code>createContext&lt;MiType | null&gt;(null)</code> y wrap con hook seguro</li>
           <li>Cuándo NO usar context: cuando con props alcanza; no es un state manager global</li>
           <li>Regla de los hooks: solo en componentes funcionales, siempre en el top level</li>
-          <li>Custom hooks para lógica reutilizable: useFetch, useDebounce, useLocalStorage</li>
-          <li>Integrar React Router (v6): &lt;Routes&gt;, &lt;Route&gt;, useNavigate, useParams</li>
+          <li>Custom hooks genéricos: <code>useFetch&lt;T&gt;</code>, <code>useDebounce&lt;T&gt;</code> — como métodos genéricos en C#</li>
+          <li>Integrar React Router v6: <code>&lt;Routes&gt;</code>, <code>&lt;Route&gt;</code>, <code>useNavigate</code>, <code>useParams</code> — todos tipados</li>
+          <li>Tipar children: <code>React.ReactNode</code> (cualquier cosa renderizable)</li>
         </ul>
       </div>
     </div>
 
     <!-- Recursos React -->
     <div class="card blue">
-      <div class="card-title"><span class="card-icon">📚</span> Recursos React recomendados</div>
+      <div class="card-title"><span class="card-icon">📚</span> Recursos React + TypeScript recomendados</div>
       <div class="card-body">
         <ul class="res-list">
-          <li><strong>react.dev</strong> — Documentación oficial (2023+), usa hooks desde el día 1, tiene ejercicios</li>
-          <li><strong>"The Joy of React" (Josh Comeau)</strong> — El mejor curso pago, muy visual</li>
-          <li><strong>Scrimba React Course</strong> — Gratuito, interactivo en el navegador</li>
-          <li><strong>YouTube: Midudev</strong> — En español, muy práctico, ejemplos reales</li>
-          <li><strong>YouTube: Codevolution React</strong> — Inglés, muy didáctico hook por hook</li>
+          <li><strong>react.dev</strong> — Documentación oficial, tiene sección dedicada de TypeScript con ejemplos</li>
+          <li><strong>react-typescript-cheatsheet.netlify.app</strong> — La cheatsheet más completa de React + TS, gratuita</li>
+          <li><strong>"The Joy of React" (Josh Comeau)</strong> — El mejor curso pago, usa TS, muy visual</li>
+          <li><strong>YouTube: Midudev</strong> — En español, muy práctico, proyectos reales con TS</li>
+          <li><strong>YouTube: Matt Pocock (Total TypeScript)</strong> — El mejor canal de TS avanzado, gratis en YouTube</li>
+          <li><strong>typescriptlang.org/play</strong> — Playground para experimentar tipos sin instalar nada</li>
         </ul>
       </div>
     </div>
@@ -1199,7 +1236,7 @@ builder.Services.<span class="fn">AddTransient</span>&lt;<span class="type">IMai
                 En React lo convertirás en un <strong>componente con estado</strong>: checkboxes controlados, slider de longitud, output reactivo. Es tu primer formulario complejo con useState.
               </div>
               <div class="tags" style="margin-top:8px">
-                <span class="tag purple">useState</span><span class="tag purple">Formularios</span><span class="tag">Arrays JS</span>
+                <span class="tag purple">useState&lt;T&gt;</span><span class="tag purple">Formularios tipados</span><span class="tag">Arrays TS</span>
               </div>
             </div>
           </div>
@@ -1269,7 +1306,7 @@ builder.Services.<span class="fn">AddTransient</span>&lt;<span class="type">IMai
                 Hazlo dos veces: primero en consola JS básico, luego como <strong>custom hook <code>usePokemon(id)</code></strong> en React con loading/error/data states. Esto es exactamente cómo consumirás la API de Siesa.
               </div>
               <div class="tags" style="margin-top:8px">
-                <span class="tag blue">useEffect</span><span class="tag blue">Custom Hook</span><span class="tag blue">fetch/axios</span>
+                <span class="tag blue">useEffect</span><span class="tag blue">Custom Hook genérico</span><span class="tag blue">fetch tipado</span>
               </div>
             </div>
           </div>
@@ -1297,10 +1334,10 @@ builder.Services.<span class="fn">AddTransient</span>&lt;<span class="type">IMai
             <p>App completa usando la API <strong>swapi.dev</strong>: listado paginado de personajes, buscador por nombre, detalle de cada personaje.</p>
             <div class="analogy" style="margin-top:10px">
               <div class="analogy-label">🎯 Por qué te sirve — cubre 4 checks del plan carrera de un golpe</div>
-              Implementa: <strong>custom hook</strong> <code>usePersonajes(page, search)</code>, <strong>useContext</strong> para el estado de búsqueda global, <strong>React Router</strong> para listado/detalle, y <strong>paginación</strong> que es exactamente cómo funcionan las grillas del ERP de Siesa.
+              Implementa: <strong>custom hook genérico</strong> <code>useFetch&lt;Personaje[]&gt;(url)</code>, <strong>useContext</strong> para el estado de búsqueda tipado con <code>createContext&lt;SearchContextType&gt;</code>, <strong>React Router</strong> con <code>useParams&lt;{ id: string }&gt;()</code> para listado/detalle, y <strong>paginación</strong> que es exactamente cómo funcionan las grillas del ERP de Siesa.
             </div>
             <div class="tags" style="margin-top:8px">
-              <span class="tag blue">Custom Hook</span><span class="tag blue">useContext</span><span class="tag blue">React Router</span><span class="tag blue">Paginación</span><span class="tag blue">API REST</span>
+              <span class="tag blue">useFetch&lt;T&gt;</span><span class="tag blue">useContext tipado</span><span class="tag blue">useParams&lt;T&gt;</span><span class="tag blue">Paginación</span><span class="tag blue">API REST</span>
             </div>
           </div>
         </div>
@@ -1592,7 +1629,7 @@ builder.Services.<span class="fn">AddTransient</span>&lt;<span class="type">IMai
       </div>
 
       <div class="tags" style="margin-top:24px">
-        <span class="tag blue">React</span>
+        <span class="tag blue">React + TS</span>
         <span class="tag green">.NET 8</span>
         <span class="tag orange">PostgreSQL</span>
         <span class="tag purple">EF Core</span>
