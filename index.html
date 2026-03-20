@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap Mid Developer – Siesa</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0d14;
+    --surface: #111520;
+    --surface2: #161b2e;
+    --border: #1e2640;
+    --accent: #4f8ef7;
+    --accent2: #7c5cfc;
+    --accent3: #21d4a8;
+    --accent4: #f7794f;
+    --accent5: #f7c34f;
+    --text: #e8eaf2;
+    --muted: #6b7494;
+    --tag-bg: #1a2035;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* BG grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(79,142,247,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,142,247,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* ── HEADER ── */
+  header {
+    padding: 72px 0 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-tag {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.05;
+    color: #fff;
+  }
+  header h1 span { color: var(--accent2); }
+  header p {
+    margin-top: 20px;
+    color: var(--muted);
+    max-width: 600px;
+    font-size: 13px;
+  }
+  .stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .stat { display: flex; flex-direction: column; gap: 4px; }
+  .stat-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .stat-label { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(10,13,20,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 0;
+  }
+  nav .wrap {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 18px;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  nav a:hover { color: var(--text); border-color: var(--accent); }
+
+  /* ── SECTION ── */
+  section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+  .section-header { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
+  .section-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    background: var(--tag-bg);
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .pill {
+    margin-left: auto;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid;
+  }
+  .pill-blue { color: var(--accent); border-color: var(--accent); }
+  .pill-purple { color: var(--accent2); border-color: var(--accent2); }
+  .pill-green { color: var(--accent3); border-color: var(--accent3); }
+  .pill-orange { color: var(--accent4); border-color: var(--accent4); }
+  .pill-yellow { color: var(--accent5); border-color: var(--accent5); }
+
+  /* ── CARDS ── */
+  .card-grid { display: grid; gap: 16px; }
+  .card-grid.cols-2 { grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--accent2); }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .card.blue::before { background: linear-gradient(90deg, var(--accent), transparent); }
+  .card.purple::before { background: linear-gradient(90deg, var(--accent2), transparent); }
+  .card.green::before { background: linear-gradient(90deg, var(--accent3), transparent); }
+  .card.orange::before { background: linear-gradient(90deg, var(--accent4), transparent); }
+  .card.yellow::before { background: linear-gradient(90deg, var(--accent5), transparent); }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-icon { font-size: 18px; }
+  .card-body { color: var(--muted); font-size: 13px; }
+  .card-body p { margin-bottom: 8px; }
+  .card-body p:last-child { margin-bottom: 0; }
+
+  /* ── CHECK LIST ── */
+  .check-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--text);
+    font-size: 13px;
+  }
+  .check-list li::before {
+    content: '◻';
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── TOPIC BLOCK ── */
+  .topic { margin-bottom: 32px; }
+  .topic-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    cursor: pointer;
+  }
+  .topic-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: #fff;
+  }
+  .topic-badge {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--tag-bg);
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+  .topic-content { padding-left: 12px; border-left: 2px solid var(--border); }
+
+  /* ── ANALOGY BOX ── */
+  .analogy {
+    background: rgba(124,92,252,0.08);
+    border: 1px solid rgba(124,92,252,0.25);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 12px;
+    color: #c4b5ff;
+  }
+  .analogy strong { color: var(--accent2); }
+  .analogy-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  /* ── CODE BLOCK ── */
+  pre {
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    overflow-x: auto;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 12px 0;
+    color: #cdd9e5;
+  }
+  .kw { color: #f47067; }
+  .str { color: #96d0ff; }
+  .fn { color: #dcbdfb; }
+  .cm { color: #636e7b; font-style: italic; }
+  .num { color: #6bc46d; }
+  .type { color: #f69d50; }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--accent), var(--accent2), var(--accent3));
+  }
+  .tl-item { position: relative; margin-bottom: 32px; }
+  .tl-dot {
+    position: absolute;
+    left: -30px;
+    top: 4px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--bg);
+  }
+  .tl-week {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .tl-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .tl-desc { color: var(--muted); font-size: 13px; }
+
+  /* ── PROJECT CARD ── */
+  .project {
+    background: linear-gradient(135deg, #111a32 0%, #0f1625 100%);
+    border: 1px solid rgba(79,142,247,0.3);
+    border-radius: 14px;
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .project::after {
+    content: 'PROYECTO FINAL';
+    position: absolute;
+    top: 24px; right: 24px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--accent5);
+    border: 1px solid var(--accent5);
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+  .project-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .project-sub { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin: 24px 0; }
+  .feature-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .feature-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .feature-desc { font-size: 12px; color: var(--muted); }
+
+  /* ── TAGS ── */
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tag {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: var(--tag-bg);
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+  .tag.blue { color: var(--accent); background: rgba(79,142,247,0.1); }
+  .tag.purple { color: var(--accent2); background: rgba(124,92,252,0.1); }
+  .tag.green { color: var(--accent3); background: rgba(33,212,168,0.1); }
+  .tag.orange { color: var(--accent4); background: rgba(247,121,79,0.1); }
+
+  /* ── DIVIDER ── */
+  .section-divider { height: 1px; background: var(--border); margin: 8px 0; }
+
+  /* ── TABLE ── */
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+  th {
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 12px 14px;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(30,38,64,0.6);
+    color: var(--text);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  td.dim { color: var(--muted); }
+  td code {
+    background: var(--tag-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--accent3);
+  }
+
+  /* ── INFO BOX ── */
+  .info-box {
+    background: rgba(33,212,168,0.06);
+    border: 1px solid rgba(33,212,168,0.2);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 13px;
+    color: #a5f3e0;
+  }
+  .info-box strong { color: var(--accent3); }
+
+  /* ── RESOURCE LIST ── */
+  .res-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+  .res-list li {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+  .res-list li::before { content: '→'; color: var(--accent); }
+
+  footer {
+    padding: 40px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .card-grid.cols-2 { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="header-tag">// Siesa · Plan Carrera 2025</div>
+    <h1>Roadmap <span>Junior → Mid</span><br>Developer</h1>
+    <p>Guía completa para completar el checklist de promoción. Incluye analogías con Blazor, ejemplos de código, recursos y un proyecto final integrador.</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-val">7</span><span class="stat-label">Módulos</span></div>
+      <div class="stat"><span class="stat-val">25</span><span class="stat-label">Checks cubiertos</span></div>
+      <div class="stat"><span class="stat-val">12</span><span class="stat-label">Semanas estimadas</span></div>
+      <div class="stat"><span class="stat-val">1</span><span class="stat-label">Proyecto integrador</span></div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#plan">Plan</a>
+    <a href="#react">React</a>
+    <a href="#dotnet">APIs .NET</a>
+    <a href="#sql">SQL / EF</a>
+    <a href="#testing">Testing</a>
+    <a href="#arquitectura">Arquitectura</a>
+    <a href="#negocio">Negocio</a>
+    <a href="#soft">Autonomía</a>
+    <a href="#retos">Retos MoureDev</a>
+    <a href="#proyecto">Proyecto Final</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════ PLAN GENERAL ═══════════════════ -->
+<section id="plan">
+  <div class="wrap">
+    <div class="section-header">
+      <span class="section-num">00</span>
+      <h2 class="section-title">Plan de estudio general</h2>
+      <span class="pill pill-blue">12 semanas</span>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-week">Semanas 1–2</div>
+        <div class="tl-title">React Foundations</div>
+        <div class="tl-desc">JSX, componentes funcionales, props, estado con useState. Analogías directas con Blazor para acelerar el aprendizaje.</div>
+        <div class="tags"><span class="tag blue">React</span><span class="tag">JSX</span><span class="tag">Hooks</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="border-color:var(--accent2)"></div>
+        <div class="tl-week" style="color:var(--accent2)">Semanas 3–4</div>
+        <div class="tl-title">React Avanzado + Patrones</div>
+        <div class="tl-desc">useEffect, useContext, custom hooks, manejo de formularios, React Router, consumo de APIs REST.</div>
+        <div class="tags"><span class="tag purple">useEffect</span><span class="tag purple">useContext</span><span class="tag purple">Custom Hooks</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="border-color:var(--accent3)"></div>
+        <div class="tl-week" style="color:var(--accent3)">Semanas 5–6</div>
+        <div class="tl-title">APIs REST en .NET 8</div>
+        <div class="tl-desc">Minimal APIs vs Controllers, validaciones con FluentValidation, logging con Serilog, manejo de errores global, JWT Auth.</div>
+        <div class="tags"><span class="tag green">.NET 8</span><span class="tag green">JWT</span><span class="tag green">Serilog</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="border-color:var(--accent4)"></div>
+        <div class="tl-week" style="color:var(--accent4)">Semanas 7–8</div>
+        <div class="tl-title">SQL Avanzado + EF Core</div>
+        <div class="tl-desc">JOINs complejos, subconsultas, CTEs, funciones de ventana. Repository pattern con EF Core, LINQ avanzado, SQL Server vs PostgreSQL.</div>
+        <div class="tags"><span class="tag orange">EF Core</span><span class="tag orange">LINQ</span><span class="tag orange">SQL</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="border-color:var(--accent5)"></div>
+        <div class="tl-week" style="color:var(--accent5)">Semanas 9–10</div>
+        <div class="tl-title">Testing, SOLID y Patrones</div>
+        <div class="tl-desc">xUnit, Moq, patrón AAA, inyección de dependencias, Repository, Factory, Strategy, principios SOLID aplicados.</div>
+        <div class="tags"><span class="tag" style="color:var(--accent5)">xUnit</span><span class="tag" style="color:var(--accent5)">Moq</span><span class="tag" style="color:var(--accent5)">SOLID</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-week">Semanas 11–12</div>
+        <div class="tl-title">Proyecto Integrador</div>
+        <div class="tl-desc">Aplicar todo lo aprendido en un mini-ERP modular: React + .NET 8 + EF Core + PostgreSQL + JWT + Tests + CI básico.</div>
+        <div class="tags"><span class="tag blue">Full-stack</span><span class="tag purple">Integrador</span><span class="tag green">Portfolio</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ REACT ═══════════════════ -->
+<section id="react">
+  <div class="wrap">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">React desde Blazor</h2>
+      <span class="pill pill-purple">Semanas 1–4</span>
+    </div>
+
+    <div class="info-box">
+      <strong>Contexto:</strong> Tu experiencia con Blazor es un superpoder aquí. El modelo mental de componentes, ciclo de vida y binding es casi idéntico — solo cambia la sintaxis y el runtime. Blazor corre en el servidor o en WebAssembly; React corre en el navegador con JavaScript.
+    </div>
+
+    <!-- Analogías tabla -->
+    <div class="topic">
+      <div class="topic-header">
+        <div class="topic-title">🗺️ Tabla de analogías Blazor → React</div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Concepto</th><th>En Blazor</th><th>En React</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Componente</td><td class="dim"><code>.razor</code> file</td><td><code>function MiComp() { return &lt;jsx&gt; }</code></td></tr>
+          <tr><td>Parámetro/Prop</td><td class="dim"><code>[Parameter] public string Nombre</code></td><td><code>function Comp({ nombre })</code></td></tr>
+          <tr><td>Estado local</td><td class="dim"><code>private int count = 0; StateHasChanged()</code></td><td><code>const [count, setCount] = useState(0)</code></td></tr>
+          <tr><td>OnInitializedAsync</td><td class="dim"><code>protected override async Task OnInit...</code></td><td><code>useEffect(() => { fetch... }, [])</code></td></tr>
+          <tr><td>OnParametersSet</td><td class="dim"><code>protected override void OnParametersSet()</code></td><td><code>useEffect(() => { ... }, [prop])</code></td></tr>
+          <tr><td>Two-way binding</td><td class="dim"><code>@bind="value"</code></td><td><code>value={val} onChange={e => setVal(e.target.value)}</code></td></tr>
+          <tr><td>Event callback</td><td class="dim"><code>[Parameter] EventCallback OnClick</code></td><td><code>function Comp({ onClick })</code> como prop</td></tr>
+          <tr><td>Contexto global</td><td class="dim"><code>CascadingParameter / CascadingValue</code></td><td><code>createContext + useContext</code></td></tr>
+          <tr><td>Child content</td><td class="dim"><code>[Parameter] RenderFragment ChildContent</code></td><td><code>props.children</code></td></tr>
+          <tr><td>Ciclo de vida completo</td><td class="dim"><code>IDisposable.Dispose()</code></td><td>Cleanup en return de useEffect</td></tr>
+          <tr><td>Renderizado condicional</td><td class="dim"><code>@if (condition)</code></td><td><code>{condition &amp;&amp; &lt;Comp /&gt;}</code></td></tr>
+          <tr><td>Listas</td><td class="dim"><code>@foreach (var x in list)</code></td><td><code>{list.map(x => &lt;Item key={x.id} /&gt;)}</code></td></tr>
+          <tr><td>CSS scoped</td><td class="dim"><code>.razor.css</code></td><td>CSS Modules / styled-components</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Semana 1: Fundamentos -->
+    <div class="topic">
+      <div class="topic-header">
+        <span class="topic-title">📌 Semana 1 — Fundamentos: JSX, Props, Estado</span>
+        <span class="topic-badge">Prioridad alta</span>
+      </div>
+      <div class="topic-content">
+        <div class="analogy">
+          <div class="analogy-label">🔁 Analogía Blazor</div>
+          Un componente React es exactamente igual a un <strong>archivo .razor</strong>: tiene marcado (JSX ≈ Razor HTML) y lógica (JS/TS ≈ @code block). <strong>JSX no es HTML</strong> — es azúcar sintáctico de JavaScript que compila a llamadas <code>React.createElement()</code>, igual que Razor compila a C#.
+        </div>
+        <pre><span class="cm">// Blazor (.razor)</span>
+<span class="kw">&lt;h1&gt;</span>Hola @Nombre<span class="kw">&lt;/h1&gt;</span>
+<span class="kw">@code</span> {
+  [Parameter] <span class="kw">public</span> <span class="type">string</span> Nombre { <span class="kw">get</span>; <span class="kw">set</span>; }
+}
+
+<span class="cm">// React (JSX equivalente)</span>
+<span class="kw">function</span> <span class="fn">Saludo</span>({ nombre }) {
+  <span class="kw">return</span> &lt;h1&gt;Hola {nombre}&lt;/h1&gt;;
+}
+</pre>
+
+        <pre><span class="cm">// Estado: Blazor usa campos + StateHasChanged()</span>
+<span class="kw">private int</span> contador = <span class="num">0</span>;
+<span class="kw">private void</span> <span class="fn">Incrementar</span>() { contador++; } <span class="cm">// re-render automático</span>
+
+<span class="cm">// Estado: React usa useState (inmutabilidad)</span>
+<span class="kw">const</span> [contador, setContador] = <span class="fn">useState</span>(<span class="num">0</span>);
+<span class="cm">// NUNCA: contador++ → no dispara re-render</span>
+<span class="cm">// SIEMPRE: setContador(prev => prev + 1)</span>
+</pre>
+
+        <ul class="check-list">
+          <li>Crear proyecto con <code>create-react-app</code> o Vite (<code>npm create vite@latest</code>)</li>
+          <li>Entender JSX: diferencias class→className, for→htmlFor, camelCase events</li>
+          <li>Props: pasar datos padre → hijo (readonly, como [Parameter] sin setter)</li>
+          <li>useState: estado local, inmutabilidad, batching de updates</li>
+          <li>Renderizado condicional y listas con .map() + key obligatorio</li>
+          <li>Componentes de presentación vs contenedores (dumb vs smart)</li>
+        </ul>
+        <div class="tags"><span class="tag purple">JSX</span><span class="tag purple">Props</span><span class="tag purple">useState</span><span class="tag purple">key</span></div>
+      </div>
+    </div>
+
+    <!-- Semana 2: useEffect -->
+    <div class="topic">
+      <div class="topic-header">
+        <span class="topic-title">📌 Semana 2 — useEffect y ciclo de vida</span>
+      </div>
+      <div class="topic-content">
+        <div class="analogy">
+          <div class="analogy-label">🔁 Analogía Blazor</div>
+          <strong>useEffect con []</strong> = <code>OnInitializedAsync()</code>. <strong>useEffect con [dep]</strong> = <code>OnParametersSetAsync()</code>. El <strong>return de cleanup</strong> = <code>IDisposable.Dispose()</code>. React unificó todo el ciclo de vida en un solo hook.
+        </div>
+        <pre><span class="cm">// Equivalente a OnInitializedAsync</span>
+<span class="fn">useEffect</span>(() => {
+  <span class="kw">const</span> <span class="fn">cargarDatos</span> = <span class="kw">async</span> () => {
+    <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'/api/productos'</span>);
+    <span class="kw">const</span> data = <span class="kw">await</span> res.<span class="fn">json</span>();
+    <span class="fn">setProductos</span>(data);
+  };
+  <span class="fn">cargarDatos</span>();
+  <span class="kw">return</span> () => { <span class="cm">/* cleanup: cancelar suscripciones */</span> };
+}, []); <span class="cm">// [] = solo al montar (OnInitializedAsync)</span>
+
+<span class="cm">// Equivalente a OnParametersSet (reacciona a cambio de prop)</span>
+<span class="fn">useEffect</span>(() => {
+  <span class="fn">buscarPorId</span>(productoId);
+}, [productoId]); <span class="cm">// se re-ejecuta cuando productoId cambia</span>
+</pre>
+        <ul class="check-list">
+          <li>Fetch de datos en useEffect: loading state, error state, success state</li>
+          <li>Entender el array de dependencias: cuándo omitirlo, [] vs [dep] vs sin array</li>
+          <li>Cleanup: cancelar fetches con AbortController, limpiar timers</li>
+          <li>Evitar el anti-patrón: useEffect + setState en bucle infinito</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Semana 3: useContext + Custom Hooks -->
+    <div class="topic">
+      <div class="topic-header">
+        <span class="topic-title">📌 Semana 3 — useContext y Custom Hooks</span>
+      </div>
+      <div class="topic-content">
+        <div class="analogy">
+          <div class="analogy-label">🔁 Analogía Blazor</div>
+          <strong>useContext</strong> es idéntico a <code>CascadingValue / CascadingParameter</code> de Blazor — permite pasar datos hacia abajo en el árbol sin prop drilling. Un <strong>Custom Hook</strong> es equivalente a un servicio inyectable en Blazor (<code>@inject MiServicio</code>), pero más liviano: es solo una función que encapsula lógica de estado.
+        </div>
+        <pre><span class="cm">// 1. Crear el contexto (como un servicio global)</span>
+<span class="kw">const</span> AuthContext = <span class="fn">createContext</span>(<span class="kw">null</span>);
+
+<span class="kw">export function</span> <span class="fn">AuthProvider</span>({ children }) {
+  <span class="kw">const</span> [user, setUser] = <span class="fn">useState</span>(<span class="kw">null</span>);
+  <span class="kw">return</span> (
+    &lt;AuthContext.Provider value={{ user, setUser }}&gt;
+      {children}
+    &lt;/AuthContext.Provider&gt;
+  );
+}
+
+<span class="cm">// 2. Consumir (como @inject en Blazor)</span>
+<span class="kw">function</span> <span class="fn">Header</span>() {
+  <span class="kw">const</span> { user } = <span class="fn">useContext</span>(AuthContext);
+  <span class="kw">return</span> &lt;span&gt;{user?.nombre}&lt;/span&gt;;
+}
+
+<span class="cm">// Custom Hook: encapsula fetch + estado</span>
+<span class="kw">function</span> <span class="fn">useProductos</span>() {
+  <span class="kw">const</span> [data, setData] = <span class="fn">useState</span>([]);
+  <span class="kw">const</span> [loading, setLoading] = <span class="fn">useState</span>(<span class="kw">true</span>);
+  <span class="fn">useEffect</span>(() => {
+    <span class="fn">fetch</span>(<span class="str">'/api/productos'</span>)
+      .<span class="fn">then</span>(r => r.<span class="fn">json</span>())
+      .<span class="fn">then</span>(setData)
+      .<span class="fn">finally</span>(() => <span class="fn">setLoading</span>(<span class="kw">false</span>));
+  }, []);
+  <span class="kw">return</span> { data, loading };
+}</pre>
+        <ul class="check-list">
+          <li>Crear contextos para Auth, Theme, Carrito — evitar prop drilling</li>
+          <li>Cuándo NO usar context: cuando con props alcanza; no es un state manager global</li>
+          <li>Regla de los hooks: solo en componentes funcionales, siempre en el top level</li>
+          <li>Custom hooks para lógica reutilizable: useFetch, useDebounce, useLocalStorage</li>
+          <li>Integrar React Router (v6): &lt;Routes&gt;, &lt;Route&gt;, useNavigate, useParams</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Recursos React -->
+    <div class="card blue">
+      <div class="card-title"><span class="card-icon">📚</span> Recursos React recomendados</div>
+      <div class="card-body">
+        <ul class="res-list">
+          <li><strong>react.dev</strong> — Documentación oficial (2023+), usa hooks desde el día 1, tiene ejercicios</li>
+          <li><strong>"The Joy of React" (Josh Comeau)</strong> — El mejor curso pago, muy visual</li>
+          <li><strong>Scrimba React Course</strong> — Gratuito, interactivo en el navegador</li>
+          <li><strong>YouTube: Midudev</strong> — En español, muy práctico, ejemplos reales</li>
+          <li><strong>YouTube: Codevolution React</strong> — Inglés, muy didáctico hook por hook</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════ .NET APIs ═══════════════════ -->
+<section id="dotnet">
+  <div class="wrap">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">APIs REST en .NET 8</h2>
+      <span class="pill pill-green">Semanas 5–6</span>
+    </div>
+
+    <div class="card-grid cols-2">
+
+      <div class="card green">
+        <div class="card-title"><span class="card-icon">🔧</span> Estructura de una API profesional</div>
+        <div class="card-body">
+          <ul class="check-list">
+            <li>Minimal APIs vs Controllers: cuándo usar cada uno</li>
+            <li>Separación en capas: API → Application → Domain → Infrastructure</li>
+            <li>Program.cs limpio: registrar servicios, middlewares, CORS</li>
+            <li>Versioning de APIs: URL vs Header</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card green">
+        <div class="card-title"><span class="card-icon">✅</span> Validaciones</div>
+        <div class="card-body">
+          <pre style="margin-top:0"><span class="cm">// FluentValidation</span>
+<span class="kw">public class</span> <span class="type">ProductoValidator</span>
+  : <span class="type">AbstractValidator</span>&lt;<span class="type">CrearProductoDto</span>&gt;
+{
+  <span class="kw">public</span> <span class="fn">ProductoValidator</span>() {
+    <span class="fn">RuleFor</span>(x => x.Nombre)
+      .<span class="fn">NotEmpty</span>().<span class="fn">MaximumLength</span>(<span class="num">100</span>);
+    <span class="fn">RuleFor</span>(x => x.Precio)
+      .<span class="fn">GreaterThan</span>(<span class="num">0</span>);
+  }
+}</pre>
+        </div>
+      </div>
+
+      <div class="card green">
+        <div class="card-title"><span class="card-icon">🪵</span> Logging con Serilog</div>
+        <div class="card-body">
+          <pre style="margin-top:0"><span class="cm">// Program.cs</span>
+builder.Host.<span class="fn">UseSerilog</span>((ctx, cfg) =>
+  cfg.<span class="fn">ReadFrom</span>.<span class="fn">Configuration</span>(ctx.Configuration)
+     .<span class="fn">WriteTo</span>.<span class="fn">Console</span>(
+       outputTemplate: <span class="str">"[{Timestamp:HH:mm} {Level:u3}] {Message:lj}{NewLine}{Exception}"</span>)
+     .<span class="fn">WriteTo</span>.<span class="fn">File</span>(<span class="str">"logs/app.log"</span>, 
+       rollingInterval: RollingInterval.Day));
+
+<span class="cm">// En controller</span>
+_logger.<span class="fn">LogInformation</span>(
+  <span class="str">"Producto {Id} creado por {Usuario}"</span>, id, user);</pre>
+        </div>
+      </div>
+
+      <div class="card green">
+        <div class="card-title"><span class="card-icon">🛡️</span> JWT Auth</div>
+        <div class="card-body">
+          <pre style="margin-top:0"><span class="cm">// Generar token</span>
+<span class="kw">var</span> claims = <span class="kw">new</span>[] {
+  <span class="kw">new</span> <span class="type">Claim</span>(ClaimTypes.NameIdentifier, userId),
+  <span class="kw">new</span> <span class="type">Claim</span>(ClaimTypes.Role, <span class="str">"Admin"</span>)
+};
+<span class="kw">var</span> token = <span class="kw">new</span> <span class="type">JwtSecurityToken</span>(
+  issuer: config[<span class="str">"Jwt:Issuer"</span>],
+  claims: claims,
+  expires: DateTime.UtcNow.<span class="fn">AddHours</span>(<span class="num">8</span>),
+  signingCredentials: creds);
+
+<span class="cm">// Proteger endpoint</span>
+[<span class="type">Authorize</span>(Roles = <span class="str">"Admin"</span>)]
+<span class="kw">public</span> <span class="type">IActionResult</span> <span class="fn">Eliminar</span>(<span class="type">int</span> id) { ... }</pre>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="topic" style="margin-top:24px">
+      <div class="topic-header">
+        <span class="topic-title">⚠️ Manejo de errores global (middleware)</span>
+      </div>
+      <div class="topic-content">
+        <pre><span class="cm">// Global Exception Handler (.NET 8)</span>
+<span class="kw">public class</span> <span class="type">GlobalExceptionHandler</span> : <span class="type">IExceptionHandler</span>
+{
+  <span class="kw">public async</span> <span class="type">ValueTask</span>&lt;<span class="type">bool</span>&gt; <span class="fn">TryHandleAsync</span>(
+    <span class="type">HttpContext</span> ctx, <span class="type">Exception</span> ex, <span class="type">CancellationToken</span> ct)
+  {
+    <span class="kw">var</span> problem = ex <span class="kw">switch</span> {
+      <span class="type">NotFoundException</span> => <span class="kw">new</span> <span class="type">ProblemDetails</span> { Status = <span class="num">404</span>, Title = ex.Message },
+      <span class="type">ValidationException</span> e => <span class="kw">new</span> <span class="type">ProblemDetails</span> { Status = <span class="num">400</span>, Detail = e.Errors.<span class="fn">ToString</span>() },
+      _ => <span class="kw">new</span> <span class="type">ProblemDetails</span> { Status = <span class="num">500</span>, Title = <span class="str">"Error interno del servidor"</span> }
+    };
+    <span class="kw">await</span> ctx.Response.<span class="fn">WriteAsJsonAsync</span>(problem, ct);
+    <span class="kw">return true</span>;
+  }
+}</pre>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════ SQL / EF ═══════════════════ -->
+<section id="sql">
+  <div class="wrap">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">SQL Avanzado + EF Core</h2>
+      <span class="pill pill-orange">Semanas 7–8</span>
+    </div>
+
+    <div class="topic">
+      <div class="topic-header"><span class="topic-title">🔗 JOINs complejos y subconsultas</span></div>
+      <div class="topic-content">
+        <pre><span class="cm">-- Query con múltiples JOINs + subconsulta correlacionada</span>
+<span class="kw">SELECT</span>
+  c.nombre,
+  p.nombre <span class="kw">AS</span> producto,
+  d.cantidad,
+  d.precio_unitario,
+  d.cantidad * d.precio_unitario <span class="kw">AS</span> total,
+  <span class="cm">-- Subconsulta: último precio del producto</span>
+  (<span class="kw">SELECT TOP</span> <span class="num">1</span> precio <span class="kw">FROM</span> historial_precios hp
+   <span class="kw">WHERE</span> hp.producto_id = p.id
+   <span class="kw">ORDER BY</span> hp.fecha <span class="kw">DESC</span>) <span class="kw">AS</span> precio_actual
+<span class="kw">FROM</span> facturas f
+  <span class="kw">INNER JOIN</span> clientes c <span class="kw">ON</span> f.cliente_id = c.id
+  <span class="kw">INNER JOIN</span> detalle_factura d <span class="kw">ON</span> d.factura_id = f.id
+  <span class="kw">INNER JOIN</span> productos p <span class="kw">ON</span> d.producto_id = p.id
+  <span class="kw">LEFT JOIN</span> descuentos desc <span class="kw">ON</span> desc.cliente_id = c.id
+    <span class="kw">AND</span> desc.activo = <span class="num">1</span>
+<span class="kw">WHERE</span> f.fecha >= <span class="str">'2025-01-01'</span>
+<span class="kw">GROUP BY</span> c.nombre, p.nombre, d.cantidad, d.precio_unitario, p.id
+<span class="kw">HAVING</span> <span class="fn">SUM</span>(d.cantidad) > <span class="num">10</span>
+<span class="kw">ORDER BY</span> total <span class="kw">DESC</span>;</pre>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-header"><span class="topic-title">📊 Window Functions y CTEs (clave para Siesa)</span></div>
+      <div class="topic-content">
+        <pre><span class="cm">-- CTE + Window Function: ranking de ventas por vendedor</span>
+<span class="kw">WITH</span> VentasPorVendedor <span class="kw">AS</span> (
+  <span class="kw">SELECT</span>
+    v.vendedor_id,
+    u.nombre,
+    <span class="fn">SUM</span>(f.total) <span class="kw">AS</span> total_ventas,
+    <span class="fn">COUNT</span>(f.id) <span class="kw">AS</span> num_facturas,
+    <span class="fn">RANK</span>() <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> <span class="fn">SUM</span>(f.total) <span class="kw">DESC</span>) <span class="kw">AS</span> ranking,
+    <span class="fn">LAG</span>(<span class="fn">SUM</span>(f.total)) <span class="kw">OVER</span> (<span class="kw">PARTITION BY</span> v.vendedor_id <span class="kw">ORDER BY</span> <span class="fn">MONTH</span>(f.fecha)) <span class="kw">AS</span> mes_anterior
+  <span class="kw">FROM</span> facturas f
+  <span class="kw">INNER JOIN</span> vendedores v <span class="kw">ON</span> f.vendedor_id = v.id
+  <span class="kw">INNER JOIN</span> usuarios u <span class="kw">ON</span> v.usuario_id = u.id
+  <span class="kw">GROUP BY</span> v.vendedor_id, u.nombre
+)
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> VentasPorVendedor <span class="kw">WHERE</span> ranking &lt;= <span class="num">10</span>;</pre>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-header"><span class="topic-title">⚡ EF Core: LINQ avanzado y Repository Pattern</span></div>
+      <div class="topic-content">
+        <pre><span class="cm">// Repository genérico</span>
+<span class="kw">public interface</span> <span class="type">IRepository</span>&lt;<span class="type">T</span>&gt; <span class="kw">where</span> T : <span class="type">BaseEntity</span>
+{
+  <span class="type">Task</span>&lt;<span class="type">T</span>?&gt; <span class="fn">GetByIdAsync</span>(<span class="type">int</span> id);
+  <span class="type">Task</span>&lt;<span class="type">IEnumerable</span>&lt;<span class="type">T</span>&gt;&gt; <span class="fn">GetAllAsync</span>(<span class="type">Expression</span>&lt;<span class="type">Func</span>&lt;<span class="type">T</span>, <span class="type">bool</span>&gt;&gt;? filter = <span class="kw">null</span>);
+  <span class="type">Task</span>&lt;<span class="type">T</span>&gt; <span class="fn">AddAsync</span>(<span class="type">T</span> entity);
+  <span class="type">Task</span> <span class="fn">SaveChangesAsync</span>();
+}
+
+<span class="cm">// LINQ complejo con EF Core</span>
+<span class="kw">var</span> resultado = <span class="kw">await</span> _context.Facturas
+  .<span class="fn">Include</span>(f => f.Cliente)
+  .<span class="fn">Include</span>(f => f.Detalles)
+    .<span class="fn">ThenInclude</span>(d => d.Producto)
+  .<span class="fn">Where</span>(f => f.Fecha.Year == año && f.Estado == Estado.Activa)
+  .<span class="fn">GroupBy</span>(f => f.Cliente.Nombre)
+  .<span class="fn">Select</span>(g => <span class="kw">new</span> {
+    Cliente = g.Key,
+    Total = g.<span class="fn">Sum</span>(f => f.Total),
+    Cantidad = g.<span class="fn">Count</span>()
+  })
+  .<span class="fn">OrderByDescending</span>(x => x.Total)
+  .<span class="fn">ToListAsync</span>();</pre>
+
+        <div class="analogy">
+          <div class="analogy-label">⚠️ SQL Server vs PostgreSQL — diferencias en código</div>
+          <strong>SQL Server:</strong> <code>TOP 1</code>, <code>GETDATE()</code>, <code>ISNULL()</code>, esquemas por defecto (<code>dbo</code>), <code>NEWID()</code>.<br>
+          <strong>PostgreSQL:</strong> <code>LIMIT 1</code>, <code>NOW()</code>, <code>COALESCE()</code>, esquemas explícitos, <code>gen_random_uuid()</code>. En EF Core el proveedor cambia (<code>Npgsql</code> vs <code>Microsoft.EntityFrameworkCore.SqlServer</code>) pero el LINQ es idéntico.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════ TESTING ═══════════════════ -->
+<section id="testing">
+  <div class="wrap">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Testing con xUnit + Moq</h2>
+      <span class="pill pill-yellow">Semanas 9–10</span>
+    </div>
+
+    <div class="info-box">
+      <strong>Patrón AAA:</strong> Arrange (preparar datos y mocks) → Act (ejecutar el método bajo prueba) → Assert (verificar el resultado). Cada test debe probar <em>una sola cosa</em> y ser completamente independiente de otros tests.
+    </div>
+
+    <div class="topic">
+      <div class="topic-header"><span class="topic-title">🧪 Test unitario completo con Moq</span></div>
+      <div class="topic-content">
+        <pre><span class="kw">public class</span> <span class="type">ProductoServiceTests</span>
+{
+  <span class="kw">private readonly</span> <span class="type">Mock</span>&lt;<span class="type">IProductoRepository</span>&gt; _repoMock;
+  <span class="kw">private readonly</span> <span class="type">ProductoService</span> _sut; <span class="cm">// System Under Test</span>
+
+  <span class="kw">public</span> <span class="fn">ProductoServiceTests</span>() {
+    _repoMock = <span class="kw">new</span> <span class="type">Mock</span>&lt;<span class="type">IProductoRepository</span>&gt;();
+    _sut = <span class="kw">new</span> <span class="type">ProductoService</span>(_repoMock.Object);
+  }
+
+  [<span class="type">Fact</span>]
+  <span class="kw">public async</span> <span class="type">Task</span> <span class="fn">CrearProducto_CuandoNombreExiste_LanzaExcepcion</span>()
+  {
+    <span class="cm">// Arrange</span>
+    <span class="kw">var</span> dto = <span class="kw">new</span> <span class="type">CrearProductoDto</span> { Nombre = <span class="str">"Laptop"</span>, Precio = <span class="num">1500</span> };
+    _repoMock.<span class="fn">Setup</span>(r => r.<span class="fn">ExisteNombreAsync</span>(dto.Nombre))
+             .<span class="fn">ReturnsAsync</span>(<span class="kw">true</span>);
+
+    <span class="cm">// Act &amp; Assert</span>
+    <span class="kw">await</span> Assert.<span class="fn">ThrowsAsync</span>&lt;<span class="type">ConflictException</span>&gt;(
+      () => _sut.<span class="fn">CrearAsync</span>(dto));
+
+    <span class="cm">// Verificar que NO se llamó a AddAsync</span>
+    _repoMock.<span class="fn">Verify</span>(r => r.<span class="fn">AddAsync</span>(<span class="type">It</span>.IsAny&lt;<span class="type">Producto</span>&gt;()), Times.Never);
+  }
+
+  [<span class="type">Theory</span>]
+  [<span class="fn">InlineData</span>(<span class="num">0</span>)]
+  [<span class="fn">InlineData</span>(-<span class="num">1</span>)]
+  [<span class="fn">InlineData</span>(-<span class="num">99.99</span>)]
+  <span class="kw">public async</span> <span class="type">Task</span> <span class="fn">CrearProducto_CuandoPrecioInvalido_RetornaBadRequest</span>(<span class="type">decimal</span> precio)
+  {
+    <span class="cm">// Arrange</span>
+    <span class="kw">var</span> dto = <span class="kw">new</span> <span class="type">CrearProductoDto</span> { Nombre = <span class="str">"Test"</span>, Precio = precio };
+
+    <span class="cm">// Act &amp; Assert — edge cases con Theory</span>
+    <span class="kw">await</span> Assert.<span class="fn">ThrowsAsync</span>&lt;<span class="type">ValidationException</span>&gt;(
+      () => _sut.<span class="fn">CrearAsync</span>(dto));
+  }
+}</pre>
+      </div>
+    </div>
+
+    <div class="card-grid cols-2">
+      <div class="card yellow">
+        <div class="card-title"><span class="card-icon">📋</span> Qué testear (casos edge)</div>
+        <div class="card-body">
+          <ul class="check-list">
+            <li>Happy path: flujo normal exitoso</li>
+            <li>Entidad no encontrada (NotFoundException)</li>
+            <li>Valores límite: 0, -1, MaxInt, string vacío, null</li>
+            <li>Datos duplicados (conflicto)</li>
+            <li>Fallo de repositorio (exception del repo)</li>
+            <li>Permisos insuficientes (Unauthorized)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card yellow">
+        <div class="card-title"><span class="card-icon">🎭</span> Moq essentials</div>
+        <div class="card-body">
+          <ul class="check-list">
+            <li><code>Setup + Returns/ReturnsAsync</code> — definir comportamiento</li>
+            <li><code>It.IsAny&lt;T&gt;()</code> — cualquier argumento</li>
+            <li><code>It.Is&lt;T&gt;(x => x.Id == 1)</code> — argumento específico</li>
+            <li><code>Verify(Times.Once())</code> — verificar llamadas</li>
+            <li><code>Setup().Throws()</code> — simular errores</li>
+            <li><code>MockBehavior.Strict</code> — fallar en llamadas no configuradas</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════ ARQUITECTURA ═══════════════════ -->
+<section id="arquitectura">
+  <div class="wrap">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Arquitectura y Patrones</h2>
+      <span class="pill pill-blue">Continuo</span>
+    </div>
+
+    <div class="card-grid cols-2">
+
+      <div class="card blue">
+        <div class="card-title"><span class="card-icon">🧱</span> SOLID aplicado en .NET</div>
+        <div class="card-body">
+          <ul class="check-list">
+            <li><strong>S:</strong> Una clase, una razón para cambiar. Tu controller no debe tener lógica de negocio.</li>
+            <li><strong>O:</strong> Agregar comportamiento sin modificar código existente. Usa Strategy o herencia.</li>
+            <li><strong>L:</strong> Subclase sustituible por base. Cuidado con override que rompe contratos.</li>
+            <li><strong>I:</strong> Interfaces pequeñas y específicas. No <code>IMegaRepository</code> con 20 métodos.</li>
+            <li><strong>D:</strong> Depender de abstracciones. <code>IRepository</code>, no <code>SqlRepository</code> concreto.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card blue">
+        <div class="card-title"><span class="card-icon">🏭</span> Patrones de diseño esenciales</div>
+        <div class="card-body">
+          <ul class="check-list">
+            <li><strong>Repository:</strong> Abstrae el acceso a datos. El servicio no sabe si usas EF o Dapper.</li>
+            <li><strong>Factory:</strong> Centraliza la creación de objetos complejos. <code>ReporteFactory.Crear(tipo)</code></li>
+            <li><strong>Strategy:</strong> Intercambia algoritmos en runtime. <code>ICalculadorDescuento</code> con impls diferentes.</li>
+            <li><strong>Unit of Work:</strong> Agrupa repos bajo una transacción común.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card blue">
+        <div class="card-title"><span class="card-icon">🔌</span> Inyección de dependencias en .NET</div>
+        <div class="card-body">
+          <pre style="margin-top:0;font-size:11px"><span class="cm">// Registro en Program.cs</span>
+builder.Services.<span class="fn">AddScoped</span>&lt;<span class="type">IProductoRepo</span>, <span class="type">ProductoRepo</span>&gt;();
+builder.Services.<span class="fn">AddSingleton</span>&lt;<span class="type">ICache</span>, <span class="type">MemoryCache</span>&gt;();
+builder.Services.<span class="fn">AddTransient</span>&lt;<span class="type">IMailSender</span>, <span class="type">SmtpSender</span>&gt;();
+
+<span class="cm">// Scoped: una instancia por request HTTP
+// Singleton: una instancia para toda la app
+// Transient: nueva instancia cada vez que se pide</span></pre>
+        </div>
+      </div>
+
+      <div class="card blue">
+        <div class="card-title"><span class="card-icon">🏗️</span> Microservicios vs Monolito + Apigee</div>
+        <div class="card-body">
+          <ul class="check-list">
+            <li><strong>Monolito:</strong> Un deploy, una base de datos. Más simple, menos latencia interna. Siesa legacy.</li>
+            <li><strong>Microservicios:</strong> Servicios independientes por dominio. Deploy independiente, escalado granular.</li>
+            <li><strong>Patrón Estrangulamiento:</strong> Migrar gradualmente del monolito extrayendo módulos. Ruta API va primero al nuevo servicio, si falla al monolito.</li>
+            <li><strong>Apigee:</strong> API Gateway de Google. Maneja rate limiting, autenticación, routing, logging y políticas de seguridad antes de llegar a tus microservicios.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════ NEGOCIO ═══════════════════ -->
+<section id="negocio">
+  <div class="wrap">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Conocimiento de Negocio Siesa</h2>
+      <span class="pill pill-purple">Autogestionado</span>
+    </div>
+
+    <div class="card-grid cols-2">
+      <div class="card purple">
+        <div class="card-title"><span class="card-icon">🏢</span> Productos Siesa — diferencias clave</div>
+        <div class="card-body">
+          <ul class="check-list">
+            <li><strong>Siesa ERP:</strong> Sistema empresarial completo. Contabilidad, inventarios, cartera, nómina, manufactura. Cliente grande/mediano.</li>
+            <li><strong>Zeus Hotels:</strong> ERP especializado en hotelería. PMS, reservas, tarifas, housekeeping, facturación hotelera.</li>
+            <li><strong>Siesa Business:</strong> ERP para empresas medianas/pequeñas. Versión más liviana del ERP principal.</li>
+            <li><strong>POS (Punto de Venta):</strong> Sistema de ventas en mostrador. Integra con ERP para inventario y contabilidad en tiempo real.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card purple">
+        <div class="card-title"><span class="card-icon">🔄</span> Cómo entender tu módulo</div>
+        <div class="card-body">
+          <ul class="check-list">
+            <li>Dibuja el flujo completo: desde el caso de uso del usuario hasta la DB</li>
+            <li>Identifica las tablas principales de tu módulo y sus relaciones</li>
+            <li>Entiende cómo tu módulo afecta contabilidad (asientos automáticos)</li>
+            <li>Mapea las integraciones: ¿qué eventos/colas/APIs consume o produce tu módulo?</li>
+            <li>Practica explicar el flujo a alguien no técnico en 2 minutos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════ SOFT / AUTONOMÍA ═══════════════════ -->
+<section id="soft">
+  <div class="wrap">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2 class="section-title">Autonomía y Colaboración</h2>
+      <span class="pill pill-green">Hábitos diarios</span>
+    </div>
+
+    <div class="card-grid cols-2">
+      <div class="card green">
+        <div class="card-title"><span class="card-icon">⏱️</span> Estimación precisa de tareas</div>
+        <div class="card-body">
+          <p>Usa Planning Poker o la técnica de desglose:</p>
+          <ul class="check-list">
+            <li>Descomponer en subtareas de máx 4 horas</li>
+            <li>Agregar buffer del 20–30% por imprevistos</li>
+            <li>Registrar estimado vs real para calibrar</li>
+            <li>Si una tarea supera el doble del estimado, escalar inmediatamente</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card green">
+        <div class="card-title"><span class="card-icon">💬</span> Code Reviews efectivos</div>
+        <div class="card-body">
+          <ul class="check-list">
+            <li>Revisar lógica de negocio, no solo estilo</li>
+            <li>Feedback descriptivo: "Este método podría..." no "Esto está mal"</li>
+            <li>Identificar si hay tests para los cambios</li>
+            <li>Verificar manejo de errores y casos edge</li>
+            <li>Preguntar antes de asumir intención del autor</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card green">
+        <div class="card-title"><span class="card-icon">🚨</span> Comunicar riesgos y bloqueadores</div>
+        <div class="card-body">
+          <ul class="check-list">
+            <li>Regla de las 2 horas: si llevas 2h bloqueado, escala</li>
+            <li>Formato claro: "Bloqueado por X, intenté Y, necesito Z"</li>
+            <li>Comunicar antes de que el deadline esté encima</li>
+            <li>Proponer soluciones al escalar, no solo problemas</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card green">
+        <div class="card-title"><span class="card-icon">🎓</span> Mentoría a practicantes</div>
+        <div class="card-body">
+          <ul class="check-list">
+            <li>Explicar el "por qué" antes del "cómo"</li>
+            <li>Dejar que cometan errores seguros en DEV</li>
+            <li>Pair programming: ellos escriben, tú guías</li>
+            <li>Documentar lo que repites frecuentemente</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════ RETOS MOUREDEV ═══════════════════ -->
+<section id="retos">
+  <div class="wrap">
+    <div class="section-header">
+      <span class="section-num">07.5</span>
+      <h2 class="section-title">Retos de retosdeprogramacion.com</h2>
+      <span class="pill pill-orange">MoureDev</span>
+    </div>
+
+    <div class="info-box">
+      Estos retos están sacados directamente de <strong>retosdeprogramacion.com</strong> (by MoureDev) y están curados para que practiques exactamente lo que el checklist de Siesa evalúa. Están ordenados por semana de estudio. Resuélvelos en <strong>C# para el backend</strong> y en <strong>JavaScript/React para el frontend</strong>, así te dobles el beneficio.
+    </div>
+
+    <!-- SEMANAS 1-2: React / JS -->
+    <div class="topic">
+      <div class="topic-header">
+        <span class="topic-title">⚛️ Semanas 1–2 · Lógica en JS (base para React)</span>
+        <span class="topic-badge">Fácil / Medio</span>
+      </div>
+      <div class="topic-content">
+        <p style="color:var(--muted);font-size:13px;margin-bottom:16px">Antes de React, necesitas dominar las estructuras de datos y la lógica en JavaScript. Estos retos te fuerzan a pensar en funciones puras, arrays y strings — exactamente lo que usarás en tus componentes.</p>
+
+        <div class="card-grid cols-2">
+
+          <div class="card purple" style="cursor:pointer" onclick="window.open('https://github.com/mouredev/retos-programacion-2023/blob/main/Retos/Reto%20%233%20-%20EL%20GENERADOR%20DE%20CONTRASE%C3%91AS%20%5BMedia%5D/ejercicio.md','_blank')">
+            <div class="card-title"><span class="card-icon">🔑</span> #56 — El Generador de Contraseñas <span style="margin-left:auto;font-size:10px;color:var(--accent2);border:1px solid var(--accent2);padding:2px 8px;border-radius:4px">Medio</span></div>
+            <div class="card-body">
+              <p>Genera contraseñas configurables: longitud (8–16), mayúsculas, números, símbolos, combinables entre sí.</p>
+              <div class="analogy" style="margin-top:10px">
+                <div class="analogy-label">🎯 Por qué te sirve</div>
+                En React lo convertirás en un <strong>componente con estado</strong>: checkboxes controlados, slider de longitud, output reactivo. Es tu primer formulario complejo con useState.
+              </div>
+              <div class="tags" style="margin-top:8px">
+                <span class="tag purple">useState</span><span class="tag purple">Formularios</span><span class="tag">Arrays JS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card purple" style="cursor:pointer" onclick="window.open('https://github.com/mouredev/Weekly-Challenge-2022-Kotlin/blob/main/app/src/main/java/com/mouredev/weeklychallenge2022/Challenge10.kt','_blank')">
+            <div class="card-title"><span class="card-icon">🔍</span> #11 — Expresiones Equilibradas <span style="margin-left:auto;font-size:10px;color:var(--accent2);border:1px solid var(--accent2);padding:2px 8px;border-radius:4px">Medio</span></div>
+            <div class="card-body">
+              <p>Comprueba si paréntesis, llaves y corchetes de una expresión están correctamente balanceados.</p>
+              <div class="analogy" style="margin-top:10px">
+                <div class="analogy-label">🎯 Por qué te sirve</div>
+                Clásico de entrevistas técnicas. Te enseña a usar una <strong>pila (Stack)</strong> — estructura que usarás al implementar historial de navegación en React o undo/redo.
+              </div>
+              <div class="tags" style="margin-top:8px">
+                <span class="tag">Stack</span><span class="tag">Algoritmos</span><span class="tag purple">Lógica</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card purple" style="cursor:pointer" onclick="window.open('https://github.com/mouredev/retos-programacion-2023/blob/main/Retos/Reto%20%232%20-%20EL%20PARTIDO%20DE%20TENIS%20%5BMedia%5D/ejercicio.md','_blank')">
+            <div class="card-title"><span class="card-icon">🎾</span> #55 — El Partido de Tenis <span style="margin-left:auto;font-size:10px;color:var(--accent2);border:1px solid var(--accent2);padding:2px 8px;border-radius:4px">Medio</span></div>
+            <div class="card-body">
+              <p>Simula cómo transcurre un juego de tenis mostrando el marcador en cada punto. Incluye lógica de Deuce y Ventaja.</p>
+              <div class="analogy" style="margin-top:10px">
+                <div class="analogy-label">🎯 Por qué te sirve</div>
+                Máquina de estados finita. En React: <strong>useReducer</strong> para manejar transiciones de estado complejas — el patrón que usarás en flujos de pedidos o aprobaciones en Siesa.
+              </div>
+              <div class="tags" style="margin-top:8px">
+                <span class="tag purple">useReducer</span><span class="tag">State Machine</span><span class="tag">Lógica</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card purple" style="cursor:pointer" onclick="window.open('https://github.com/mouredev/retos-programacion-2023/blob/main/Retos/Reto%20%2313%20-%20ADIVINA%20LA%20PALABRA%20%5BMedia%5D/ejercicio.md','_blank')">
+            <div class="card-title"><span class="card-icon">🔤</span> #66 — Adivina la Palabra <span style="margin-left:auto;font-size:10px;color:var(--accent2);border:1px solid var(--accent2);padding:2px 8px;border-radius:4px">Medio</span></div>
+            <div class="card-body">
+              <p>Pequeño juego de adivinar palabras con intentos limitados, mostrando letras ocultas y feedback en cada intento.</p>
+              <div class="analogy" style="margin-top:10px">
+                <div class="analogy-label">🎯 Por qué te sirve</div>
+                Tu primer <strong>mini-juego en React</strong>: múltiples estados interrelacionados (palabra, intentos, letras adivinadas), manejo de input de teclado, renderizado condicional complejo.
+              </div>
+              <div class="tags" style="margin-top:8px">
+                <span class="tag purple">Multi-estado</span><span class="tag purple">Renderizado cond.</span><span class="tag">UX</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- SEMANAS 3-4: React avanzado + API -->
+    <div class="topic">
+      <div class="topic-header">
+        <span class="topic-title">🌐 Semanas 3–4 · React + Consumo de APIs REST</span>
+        <span class="topic-badge">Medio / Difícil</span>
+      </div>
+      <div class="topic-content">
+
+        <div class="card-grid cols-2">
+
+          <div class="card blue" style="cursor:pointer" onclick="window.open('https://github.com/mouredev/retos-programacion-2023/blob/main/Retos/Reto%20%2310%20-%20LA%20API%20%5BMedia%5D/ejercicio.md','_blank')">
+            <div class="card-title"><span class="card-icon">🔌</span> #63 — La API <span style="margin-left:auto;font-size:10px;color:var(--accent);border:1px solid var(--accent);padding:2px 8px;border-radius:4px">Medio</span></div>
+            <div class="card-body">
+              <p>Implementa una llamada HTTP a una API pública (Pokémon, Marvel, etc.) y muestra su resultado.</p>
+              <div class="analogy" style="margin-top:10px">
+                <div class="analogy-label">🎯 Por qué te sirve</div>
+                Hazlo dos veces: primero en consola JS básico, luego como <strong>custom hook <code>usePokemon(id)</code></strong> en React con loading/error/data states. Esto es exactamente cómo consumirás la API de Siesa.
+              </div>
+              <div class="tags" style="margin-top:8px">
+                <span class="tag blue">useEffect</span><span class="tag blue">Custom Hook</span><span class="tag blue">fetch/axios</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card blue" style="cursor:pointer" onclick="window.open('https://github.com/mouredev/retos-programacion-2023/blob/main/Retos/Reto%20%2311%20-%20URL%20PARAMS%20%5BF%C3%A1cil%5D/ejercicio.md','_blank')">
+            <div class="card-title"><span class="card-icon">🔗</span> #64 — Parámetros URL <span style="margin-left:auto;font-size:10px;color:var(--accent);border:1px solid var(--accent);padding:2px 8px;border-radius:4px">Fácil</span></div>
+            <div class="card-body">
+              <p>Dada una URL con query params, extrae sus valores sin usar funciones nativas del lenguaje que lo hagan directamente.</p>
+              <div class="analogy" style="margin-top:10px">
+                <div class="analogy-label">🎯 Por qué te sirve</div>
+                Entenderás cómo funciona React Router por dentro. Luego practica con <code>useParams()</code> y <code>useSearchParams()</code> — esencial para filtros y paginación en el proyecto final.
+              </div>
+              <div class="tags" style="margin-top:8px">
+                <span class="tag blue">React Router</span><span class="tag blue">useParams</span><span class="tag">Query Strings</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Proyecto de sección: Star Wars -->
+        <div class="card blue" style="margin-top:16px;cursor:pointer" onclick="window.open('https://github.com/mouredev/Monthly-App-Challenge-2022/blob/main/SolucionesReto02.md','_blank')">
+          <div class="card-title"><span class="card-icon">⭐</span> Proyecto #2 — La Enciclopedia Star Wars <span style="margin-left:auto;font-size:10px;color:var(--accent5);border:1px solid var(--accent5);padding:2px 8px;border-radius:4px">Proyecto React completo</span></div>
+          <div class="card-body">
+            <p>App completa usando la API <strong>swapi.dev</strong>: listado paginado de personajes, buscador por nombre, detalle de cada personaje.</p>
+            <div class="analogy" style="margin-top:10px">
+              <div class="analogy-label">🎯 Por qué te sirve — cubre 4 checks del plan carrera de un golpe</div>
+              Implementa: <strong>custom hook</strong> <code>usePersonajes(page, search)</code>, <strong>useContext</strong> para el estado de búsqueda global, <strong>React Router</strong> para listado/detalle, y <strong>paginación</strong> que es exactamente cómo funcionan las grillas del ERP de Siesa.
+            </div>
+            <div class="tags" style="margin-top:8px">
+              <span class="tag blue">Custom Hook</span><span class="tag blue">useContext</span><span class="tag blue">React Router</span><span class="tag blue">Paginación</span><span class="tag blue">API REST</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SEMANAS 5-6: .NET -->
+    <div class="topic">
+      <div class="topic-header">
+        <span class="topic-title">🔧 Semanas 5–6 · Lógica en C# / .NET</span>
+        <span class="topic-badge">Medio / Difícil</span>
+      </div>
+      <div class="topic-content">
+
+        <div class="card-grid cols-2">
+
+          <div class="card green" style="cursor:pointer" onclick="window.open('https://github.com/mouredev/Weekly-Challenge-2022-Kotlin/blob/main/app/src/main/java/com/mouredev/weeklychallenge2022/Challenge21.kt','_blank')">
+            <div class="card-title"><span class="card-icon">🧮</span> #22 — Calculadora .TXT <span style="margin-left:auto;font-size:10px;color:var(--accent3);border:1px solid var(--accent3);padding:2px 8px;border-radius:4px">Medio</span></div>
+            <div class="card-body">
+              <p>Lee un fichero de texto con números y operaciones línea a línea, calcula el resultado y valida el formato.</p>
+              <div class="analogy" style="margin-top:10px">
+                <div class="analogy-label">🎯 Por qué te sirve</div>
+                Te fuerza a manejar <strong>lectura de archivos</strong>, <strong>parseo</strong> y <strong>manejo de errores</strong> en C# — exactamente la lógica que usarás en imports de datos del ERP (archivos planos de facturación, nómina, etc.).
+              </div>
+              <div class="tags" style="margin-top:8px">
+                <span class="tag green">File I/O</span><span class="tag green">Parseo</span><span class="tag green">Exception Handling</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card green" style="cursor:pointer" onclick="window.open('https://github.com/mouredev/retos-programacion-2023/blob/main/Retos/Reto%20%2324%20-%20CIFRADO%20C%C3%89SAR%20%5BF%C3%A1cil%5D/ejercicio.md','_blank')">
+            <div class="card-title"><span class="card-icon">🔐</span> #77 — Cifrado César <span style="margin-left:auto;font-size:10px;color:var(--accent3);border:1px solid var(--accent3);padding:2px 8px;border-radius:4px">Fácil</span></div>
+            <div class="card-body">
+              <p>Cifra y descifra texto con el algoritmo de sustitución de César.</p>
+              <div class="analogy" style="margin-top:10px">
+                <div class="analogy-label">🎯 Por qué te sirve</div>
+                Excelente para practicar <strong>transformaciones de strings en C#</strong> y entender la lógica detrás del cifrado — base conceptual para entender JWT tokens y hashing de contraseñas (BCrypt).
+              </div>
+              <div class="tags" style="margin-top:8px">
+                <span class="tag green">Strings C#</span><span class="tag green">Criptografía básica</span><span class="tag green">JWT (concepto)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card green" style="cursor:pointer" onclick="window.open('https://github.com/mouredev/Weekly-Challenge-2022-Kotlin/blob/main/app/src/main/java/com/mouredev/weeklychallenge2022/Challenge49.kt','_blank')">
+            <div class="card-title"><span class="card-icon">🔎</span> #50 — Detector de Handles <span style="margin-left:auto;font-size:10px;color:var(--accent3);border:1px solid var(--accent3);padding:2px 8px;border-radius:4px">Fácil</span></div>
+            <div class="card-body">
+              <p>Detecta y extrae handles de usuario (@), hashtags (#) y URLs de un texto usando solo expresiones regulares.</p>
+              <div class="analogy" style="margin-top:10px">
+                <div class="analogy-label">🎯 Por qué te sirve</div>
+                Las <strong>Regex en C#</strong> son fundamentales para validaciones complejas en APIs de Siesa (NITs, emails, códigos de producto). Este reto las practica en el contexto más claro posible.
+              </div>
+              <div class="tags" style="margin-top:8px">
+                <span class="tag green">Regex C#</span><span class="tag green">Validaciones API</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card green" style="cursor:pointer" onclick="window.open('https://github.com/mouredev/Weekly-Challenge-2022-Kotlin/blob/main/app/src/main/java/com/mouredev/weeklychallenge2022/Challenge28.kt','_blank')">
+            <div class="card-title"><span class="card-icon">🏧</span> #29 — Máquina Expendedora <span style="margin-left:auto;font-size:10px;color:var(--accent3);border:1px solid var(--accent3);padding:2px 8px;border-radius:4px">Medio</span></div>
+            <div class="card-body">
+              <p>Simula una máquina expendedora: recibe monedas y una selección, retorna el producto y el cambio con el menor número de monedas.</p>
+              <div class="analogy" style="margin-top:10px">
+                <div class="analogy-label">🎯 Por qué te sirve</div>
+                Es un ejercicio de <strong>lógica de negocio con validaciones</strong> muy parecido a lo que hace un módulo de Caja/POS en Siesa. Conviértelo en un servicio .NET con interfaz y tests unitarios.
+              </div>
+              <div class="tags" style="margin-top:8px">
+                <span class="tag green">Lógica de negocio</span><span class="tag green">Servicios .NET</span><span class="tag green">Testeable</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- SEMANAS 7-8: SQL / EF -->
+    <div class="topic">
+      <div class="topic-header">
+        <span class="topic-title">🗄️ Semanas 7–8 · SQL y acceso a datos</span>
+        <span class="topic-badge">Medio</span>
+      </div>
+      <div class="topic-content">
+
+        <div class="card orange" style="cursor:pointer" onclick="window.open('https://github.com/mouredev/retos-programacion-2023/blob/main/Retos/Reto%20%2323%20-%20LA%20BASE%20DE%20DATOS%20%5BMedia%5D/ejercicio.md','_blank')">
+          <div class="card-title"><span class="card-icon">🗃️</span> #76 — La Base de Datos <span style="margin-left:auto;font-size:10px;color:var(--accent4);border:1px solid var(--accent4);padding:2px 8px;border-radius:4px">Medio</span></div>
+          <div class="card-body">
+            <p>Conéctate a una base de datos real, ejecuta una query y muestra el resultado. El reto original usa MySQL; hazlo con PostgreSQL y EF Core.</p>
+            <div class="analogy" style="margin-top:10px">
+              <div class="analogy-label">🎯 Extensión propuesta para Siesa</div>
+              No te quedes en el SELECT básico. Extiéndelo: (1) escribe la misma query con LINQ, (2) agrégale un JOIN a otra tabla, (3) expón el resultado como endpoint en tu API .NET. Así practicas el flujo completo DB → Repository → Service → Controller.
+            </div>
+            <div class="tags" style="margin-top:8px">
+              <span class="tag orange">PostgreSQL</span><span class="tag orange">EF Core</span><span class="tag orange">LINQ</span><span class="tag orange">Repository Pattern</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SEMANAS 9-10: Testing -->
+    <div class="topic">
+      <div class="topic-header">
+        <span class="topic-title">🧪 Semanas 9–10 · TDD — Resolver retos escribiendo tests primero</span>
+        <span class="topic-badge">Técnica TDD</span>
+      </div>
+      <div class="topic-content">
+        <div class="info-box">
+          <strong>Técnica:</strong> Toma cualquier reto de la lista y resuélvelo usando TDD (Test-Driven Development): <em>primero escribe el test en xUnit, luego el código hasta que pase</em>. Así matas dos pájaros de un tiro: practicas el reto Y practicas testing.
+        </div>
+
+        <div class="card-grid cols-2">
+
+          <div class="card" style="border-color:var(--accent5);cursor:pointer" onclick="window.open('https://github.com/mouredev/Weekly-Challenge-2022-Kotlin/blob/main/app/src/main/java/com/mouredev/weeklychallenge2022/Challenge45.kt','_blank')">
+            <div class="card-title" style="color:#fff"><span class="card-icon">💧</span> #46 — Contenedor de Agua <span style="margin-left:auto;font-size:10px;color:var(--accent5);border:1px solid var(--accent5);padding:2px 8px;border-radius:4px">Difícil</span></div>
+            <div class="card-body">
+              <p>Dado un array de bloques apilados, calcula cuántas unidades de agua quedarán atrapadas entre ellos.</p>
+              <div class="analogy" style="margin-top:10px;background:rgba(247,195,79,0.08);border-color:rgba(247,195,79,0.25);color:#ffe4a0">
+                <div class="analogy-label" style="color:var(--accent5)">🎯 TDD ideal — escribe estos tests primero</div>
+                <code style="font-size:11px">[4,0,3,6,1,3] → 7</code>, <code>[0,0,0] → 0</code>, <code>[5] → 0</code>, <code>[] → lanza excepción</code>, <code>[1,0,1] → 1</code>. Son exactamente los edge cases que deberías cubrir en xUnit con [Theory].
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="border-color:var(--accent5);cursor:pointer" onclick="window.open('https://github.com/mouredev/Weekly-Challenge-2022-Kotlin/blob/main/app/src/main/java/com/mouredev/weeklychallenge2022/Challenge4.kt','_blank')">
+            <div class="card-title" style="color:#fff"><span class="card-icon">📐</span> #5 — Área de un Polígono <span style="margin-left:auto;font-size:10px;color:var(--accent5);border:1px solid var(--accent5);padding:2px 8px;border-radius:4px">Fácil</span></div>
+            <div class="card-body">
+              <p>Una única función que calcule el área de un Triángulo, Cuadrado o Rectángulo según el polígono recibido.</p>
+              <div class="analogy" style="margin-top:10px;background:rgba(247,195,79,0.08);border-color:rgba(247,195,79,0.25);color:#ffe4a0">
+                <div class="analogy-label" style="color:var(--accent5)">🎯 Por qué te sirve</div>
+                Implementa el <strong>patrón Strategy en C#</strong> (<code>ICalculadorArea</code> con impls por polígono) y luego escribe tests con <code>[Theory][InlineData]</code> para cada tipo. Cubre SOLID + Testing en un solo ejercicio.
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="border-color:var(--accent5);cursor:pointer" onclick="window.open('https://github.com/mouredev/retos-programacion-2023/blob/main/Retos/Reto%20%234%20-%20PRIMO%2C%20FIBONACCI%20Y%20PAR%20%5BMedia%5D/ejercicio.md','_blank')">
+            <div class="card-title" style="color:#fff"><span class="card-icon">🔢</span> #57 — Primo, Fibonacci y Par <span style="margin-left:auto;font-size:10px;color:var(--accent5);border:1px solid var(--accent5);padding:2px 8px;border-radius:4px">Medio</span></div>
+            <div class="card-body">
+              <p>Dado un número, comprueba y muestra si es primo, si pertenece a la sucesión Fibonacci y si es par.</p>
+              <div class="analogy" style="margin-top:10px;background:rgba(247,195,79,0.08);border-color:rgba(247,195,79,0.25);color:#ffe4a0">
+                <div class="analogy-label" style="color:var(--accent5)">🎯 TDD ideal</div>
+                3 funciones independientes → 3 clases de test separadas en xUnit. Practica el <strong>principio de responsabilidad única (S de SOLID)</strong> y la convención de nombres de test: <code>EsPrimo_Cuando2_RetornaTrue()</code>.
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="border-color:var(--accent5);cursor:pointer" onclick="window.open('https://github.com/mouredev/retos-programacion-2023/blob/main/Retos/Reto%20%2319%20-%20AN%C3%81LISIS%20DE%20TEXTO%20%5BMedia%5D/ejercicio.md','_blank')">
+            <div class="card-title" style="color:#fff"><span class="card-icon">📝</span> #72 — Análisis de Texto <span style="margin-left:auto;font-size:10px;color:var(--accent5);border:1px solid var(--accent5);padding:2px 8px;border-radius:4px">Medio</span></div>
+            <div class="card-body">
+              <p>Analiza un texto y obtiene: total de palabras, longitud media, número de oraciones y la palabra más larga. Todo en un único bucle.</p>
+              <div class="analogy" style="margin-top:10px;background:rgba(247,195,79,0.08);border-color:rgba(247,195,79,0.25);color:#ffe4a0">
+                <div class="analogy-label" style="color:var(--accent5)">🎯 Por qué te sirve</div>
+                Las restricciones de "un solo bucle" te obligan a pensar en eficiencia — el mismo razonamiento que necesitas para optimizar queries SQL que el performance team de Siesa revisará en tus PRs.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Proyecto de aplicación: Buon Appetito -->
+    <div class="topic">
+      <div class="topic-header">
+        <span class="topic-title">🍕 Proyecto de app previo al integrador — Buon Appetito</span>
+        <span class="topic-badge">Full Stack</span>
+      </div>
+      <div class="topic-content">
+        <div class="card orange" style="cursor:pointer" onclick="window.open('https://github.com/mouredev/Monthly-App-Challenge-2022/blob/main/SolucionesReto11.md','_blank')">
+          <div class="card-title"><span class="card-icon">🍕</span> Proyecto #11 — Buon Appetito (Gestión de Pizzería) <span style="margin-left:auto;font-size:10px;color:var(--accent5);border:1px solid var(--accent5);padding:2px 8px;border-radius:4px">Proyecto semana 10</span></div>
+          <div class="card-body">
+            <p>App completa de gestión de pedidos: catálogo de pizzas, editor de ingredientes por pizza, carrito de compra, finalización de pedido. Sin registro de usuario.</p>
+            <div class="analogy" style="margin-top:10px">
+              <div class="analogy-label">🎯 Por qué es el puente perfecto al proyecto integrador de Siesa</div>
+              Tiene los mismos dominios que un ERP: <strong>Catálogo (Productos), Pedido (Factura), Detalle de Pedido (DetalleFactura), Carrito (estado global con useContext)</strong>. Impleméntalo con React + .NET 8 API y PostgreSQL. Cuando termines, el proyecto integrador del roadmap te resultará familiar.
+            </div>
+            <div class="features-grid" style="margin-top:16px">
+              <div class="feature-item">
+                <div class="feature-title">Backend .NET</div>
+                <div class="feature-desc">ProductosController, PedidosController, CRUD con EF Core, endpoint de finalizar pedido con transacción.</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-title">Frontend React</div>
+                <div class="feature-desc">Lista de pizzas con useState, carrito con useContext, formulario de pedido, checkout.</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-title">Testing</div>
+                <div class="feature-desc">Tests para PedidoService: validar stock, calcular total, edge case carrito vacío.</div>
+              </div>
+            </div>
+            <div class="tags" style="margin-top:12px">
+              <span class="tag orange">React</span><span class="tag orange">.NET 8</span><span class="tag orange">EF Core</span><span class="tag orange">useContext</span><span class="tag orange">xUnit</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla resumen -->
+    <div style="margin-top:16px">
+      <div class="topic-title" style="color:#fff;margin-bottom:12px">📋 Resumen: reto → check del plan carrera</div>
+      <table>
+        <thead>
+          <tr><th>Reto</th><th>Semana</th><th>Check cubierto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>#56 Generador de Contraseñas</td><td class="dim">1–2</td><td>Componentes React con hooks, formularios controlados</td></tr>
+          <tr><td>#55 Partido de Tenis</td><td class="dim">1–2</td><td>useState complejo, useReducer, renderizado condicional</td></tr>
+          <tr><td>#66 Adivina la Palabra</td><td class="dim">1–2</td><td>Multi-estado en React, interacción de teclado</td></tr>
+          <tr><td>#63 La API + Proyecto Star Wars</td><td class="dim">3–4</td><td>useEffect, custom hooks, useContext, React Router</td></tr>
+          <tr><td>#64 Parámetros URL</td><td class="dim">3–4</td><td>useParams, React Router, query strings</td></tr>
+          <tr><td>#22 Calculadora .TXT</td><td class="dim">5–6</td><td>Manejo de errores estructurado, validaciones .NET</td></tr>
+          <tr><td>#77 Cifrado César</td><td class="dim">5–6</td><td>Lógica de strings C#, base conceptual JWT/hashing</td></tr>
+          <tr><td>#50 Detector de Handles</td><td class="dim">5–6</td><td>Regex en .NET, validaciones API</td></tr>
+          <tr><td>#29 Máquina Expendedora</td><td class="dim">5–6</td><td>Lógica de negocio, inyección de dependencias, testeable</td></tr>
+          <tr><td>#76 La Base de Datos</td><td class="dim">7–8</td><td>EF Core, LINQ, Repository Pattern, SQL → API</td></tr>
+          <tr><td>#46 Contenedor de Agua (TDD)</td><td class="dim">9–10</td><td>xUnit [Theory], edge cases, patrón AAA</td></tr>
+          <tr><td>#5 Área Polígono (TDD)</td><td class="dim">9–10</td><td>Patrón Strategy, SOLID, tests por tipo</td></tr>
+          <tr><td>#57 Primo, Fibonacci, Par (TDD)</td><td class="dim">9–10</td><td>SRP, nombres de test descriptivos, cobertura</td></tr>
+          <tr><td>#11 Expresiones Equilibradas</td><td class="dim">1–2</td><td>Algoritmos, estructura Stack</td></tr>
+          <tr><td>Proyecto Buon Appetito</td><td class="dim">10</td><td>Full-stack previo al integrador: React + .NET + EF + Tests</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════ PROYECTO FINAL ═══════════════════ -->
+<section id="proyecto">
+  <div class="wrap">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2 class="section-title">Proyecto Integrador Final</h2>
+      <span class="pill pill-orange">Semanas 11–12</span>
+    </div>
+
+    <div class="project">
+      <div class="project-title">Mini ERP de Gestión<br>de Inventario y Facturación</div>
+      <div class="project-sub">Un sistema que simula un módulo real de Siesa. Te obliga a usar cada punto del checklist al menos una vez.</div>
+
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-title">🗃️ Backend — .NET 8</div>
+          <div class="feature-desc">API REST con 4 controladores: Productos, Clientes, Facturas, Autenticación. Validaciones, logging con Serilog, manejo global de errores, JWT con roles (Admin, Vendedor, Consulta).</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-title">⚛️ Frontend — React</div>
+          <div class="feature-desc">SPA con React + Vite. Rutas protegidas con React Router. Contexto de autenticación (useContext). Hooks personalizados para fetch. Formularios con validación. Tabla de facturas con filtros.</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-title">🗄️ Base de Datos</div>
+          <div class="feature-desc">PostgreSQL con EF Core. Migrations. Tablas: Usuarios, Productos, Clientes, Facturas, DetalleFactura, Movimientos de inventario. Queries complejas con LINQ.</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-title">🧪 Tests</div>
+          <div class="feature-desc">Suite de tests unitarios con xUnit + Moq. Cobertura mínima del 70% en la capa de servicio. Al menos 3 [Theory] con casos edge. Tests de integración para los endpoints principales.</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-title">🏗️ Arquitectura</div>
+          <div class="feature-desc">Clean Architecture: API → Application → Domain → Infrastructure. Repository Pattern + Unit of Work. DI configurada correctamente. Separación clara de responsabilidades (SOLID).</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-title">📊 Feature especial</div>
+          <div class="feature-desc">Dashboard con KPIs: ventas del mes (SQL con window functions), top 5 productos, alertas de stock bajo. Implementa el mismo dashboard en React usando custom hook useDashboard().</div>
+        </div>
+      </div>
+
+      <div style="margin-top:24px">
+        <div class="topic-title" style="margin-bottom:12px; color:#fff">📋 Checklist del proyecto (cada ítem = un check del plan carrera)</div>
+        <ul class="check-list" style="columns: 2; gap: 24px;">
+          <li>CRUD completo de Productos con validaciones</li>
+          <li>JWT con refresh token y roles Admin/Vendedor</li>
+          <li>React: login con contexto global de auth</li>
+          <li>React: custom hook usePaginatedFetch</li>
+          <li>SQL: query de ventas con CTE y window functions</li>
+          <li>EF Core: migrations + relaciones 1:N y N:M</li>
+          <li>Test: ProductoService con 8+ casos incluyendo edge</li>
+          <li>Moq: mockear repo + verificar llamadas</li>
+          <li>GlobalExceptionHandler middleware</li>
+          <li>Serilog con structured logging + correlation ID</li>
+          <li>Repository pattern + Unit of Work</li>
+          <li>Strategy pattern para cálculo de descuentos</li>
+          <li>README con arquitectura y decisiones técnicas</li>
+          <li>Al menos una query raw SQL para performance</li>
+        </ul>
+      </div>
+
+      <div class="tags" style="margin-top:24px">
+        <span class="tag blue">React</span>
+        <span class="tag green">.NET 8</span>
+        <span class="tag orange">PostgreSQL</span>
+        <span class="tag purple">EF Core</span>
+        <span class="tag" style="color:var(--accent5)">xUnit</span>
+        <span class="tag blue">JWT</span>
+        <span class="tag green">Clean Architecture</span>
+        <span class="tag purple">Moq</span>
+        <span class="tag orange">Serilog</span>
+      </div>
+    </div>
+
+    <div class="info-box" style="margin-top:24px">
+      <strong>Tip de presentación:</strong> Cuando lo tengas listo, prepara un demo de 10 minutos para tu líder técnico. Muestra el código de tests, explica las decisiones de arquitectura y menciona qué harías diferente si fuera producción. Eso es exactamente lo que esperan ver en un Mid.
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Roadmap generado para el Plan Carrera Siesa · Junior → Mid Developer · 2025</p>
+    <p style="margin-top:8px; color: #3a4165">Cada semana de estudio consistente te acerca más a ese checkbox final ✓</p>
+  </div>
+</footer>
+
+</body>
+</html>
